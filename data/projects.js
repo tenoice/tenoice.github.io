@@ -40,6 +40,7 @@ window.PROJECTS = [
       fr: "Une lionne pensée pour les gros plans. Je m'occupe du personnage, du groom et de la simulation du pelage.\n\nLe pelage est fait dans Houdini, zone par zone : corps, cou et ventre, visage, oreilles, moustaches. Chaque zone a ses propres guides, ce qui permet de régler la direction, la longueur et la densité des poils sans toucher au reste. La simulation anime ensuite ces guides, et le poil suit.\n\nLes images de cette page sont des rendus de présentation, faits pour juger le pelage en pleine lumière.",
     },
     cover: "cover.webp",
+    coverVideo: "cover-loop.mp4",             // couverture animée, en boucle (l'image ci-dessus reste affichée pendant le chargement)
     coverAlt: { en: "Close-up of the 3D lioness looking at the camera, warm savanna light", fr: "Gros plan de la lionne 3D face caméra, lumière chaude de savane" },
     seo: {                                    // ce que Google affiche
       title: { en: "Lioness, 3D character and Houdini fur groom", fr: "Lionne 3D, personnage et groom de fourrure Houdini" },
@@ -188,6 +189,7 @@ window.PROJECTS = [
       fr: "Un Sinraptor complet, de la première sculpture au plan final. J'ai pris en charge tout le pipeline de production : sculpt et modélisation, puis retopologie et baking pour un maillage propre et optimisé. J'ai ensuite conçu le rig et animé la créature pour lui donner vie.\n\nPour les textures, j'ai combiné Substance Painter et des détails peints à la main dans Blender. J'ai aussi construit l'environnement dans Blender, puis réalisé le compositing dans Nuke pour obtenir le rendu final. Ce workflow de bout en bout m'a permis de pousser le réalisme de la peau et l'intégration globale du plan.",
     },
     cover: "render-head.webp",                // rendu ArtStation (net, sans compression vidéo)
+    coverVideo: "cover-loop.mp4",             // couverture animée, en boucle (l'image ci-dessus reste affichée pendant le chargement)
     coverAlt: { en: "Head of the 3D Sinraptor in profile, detailed scales on black", fr: "Tête du Sinraptor 3D de profil, écailles détaillées sur fond noir" },
     seo: {                                    // ce que Google affiche
       title: { en: "Sinraptor, 3D dinosaur from sculpt to comp", fr: "Sinraptor, dinosaure 3D du sculpt au compositing" },
@@ -249,6 +251,7 @@ window.PROJECTS = [
       fr: "Un casque de science-fiction, mené du concept jusqu'au rendu final.\n\nJ'ai rassemblé des casques aux formes organiques, presque insectoïdes, et des designs techniques avec tubes, respirateurs et modules latéraux. Des références organiques, j'ai gardé les volumes fluides et une mâchoire séparée, pour que le casque se lise comme une carapace plutôt que comme un équipement militaire. Les casques techniques m'ont donné le module d'oreille rond et la buse arrière. Pour la palette, j'ai choisi une base presque entièrement noire, deux capteurs turquoise sur le front et une visière ambre foncé, avec une fine texture de maille qui rappelle les grilles des respirateurs.",
     },
     cover: "cover-profile.webp",              // profil, rendu Karma XPU
+    coverVideo: "cover-loop.mp4",             // couverture animée, en boucle (l'image ci-dessus reste affichée pendant le chargement)
     coverAlt: { en: "Black sci-fi helmet with an amber visor, side view on a grey background", fr: "Casque de science-fiction noir à visière ambre, de profil sur fond gris" },
     seo: {                                    // ce que Google affiche
       title: { en: "N7-T1.2, 3D sci-fi helmet", fr: "N7-T1.2, casque de science-fiction 3D" },

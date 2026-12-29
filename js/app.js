@@ -252,6 +252,28 @@
     sync();
   }
 
+  // Couverture animée d'un projet : posée sur l'image, qui reste visible tant que la vidéo n'est pas prête.
+  // Muette, en boucle, avec un bouton pause. Arrêtée hors de l'écran ; ne démarre pas seule si le visiteur réduit les animations.
+  function mountCover() {
+    const v = $("cover-video"), btn = $("cover-toggle");
+    if (!v || !btn) return;
+    let wanted = !matchMedia("(prefers-reduced-motion: reduce)").matches && !navigator.connection?.saveData;
+    let visible = true;
+    const sync = () => { btn.textContent = wanted ? ui("pause") : ui("play"); };
+    const update = () => {
+      if (wanted && visible) v.play().catch((err) => { if (err.name === "NotAllowedError") { wanted = false; sync(); } });
+      else v.pause();
+      sync();
+    };
+    v.muted = true;
+    v.addEventListener("playing", () => v.classList.add("is-ready"), { once: true });
+    v.addEventListener("error", () => { v.remove(); btn.remove(); });
+    btn.addEventListener("click", () => { wanted = !wanted; update(); });
+    btn.hidden = false;
+    if ("IntersectionObserver" in window) new IntersectionObserver(([e]) => { visible = e.isIntersecting; update(); }).observe(v);
+    update();
+  }
+
   // <model-viewer> et son décodeur Draco sont hébergés sur le site (js/vendor) : aucun appel à un serveur tiers (RGPD)
   const MODEL_VIEWER_URL = "js/vendor/model-viewer.min.js";
   const localUrl = (p) => new URL(p, document.baseURI).href;
@@ -409,7 +431,9 @@
 
     return `
       <article>
-        <div class="cover">${img(resolve(p.cover, p), { size: "1920x1080", alt: t(p.coverAlt) || title, eager: true })}</div>
+        <div class="cover${p.coverVideo ? " cover--film" : ""}">${img(resolve(p.cover, p), { size: "1920x1080", alt: t(p.coverAlt) || title, eager: true })}${p.coverVideo ? `
+          <video class="cover__video" id="cover-video" muted loop playsinline preload="none" src="${esc(resolve(p.coverVideo, p))}" aria-hidden="true" tabindex="-1"></video>
+          <button class="hero__toggle cover__toggle" id="cover-toggle" type="button" hidden>${esc(ui("play"))}</button>` : ""}</div>
         <header class="container project-head">
           <h1 class="title title--xl">${esc(title)}</h1>
           <div class="project-intro">
@@ -564,6 +588,7 @@
     // images introuvables avant l'arrivée de ce script
     $$("#page img").forEach((im) => { if (im.dataset.size && im.complete && im.currentSrc && !im.naturalWidth) imgFail(im); });
     if (page === "home") { mountHero(); mountShowreel(); }
+    if (page === "project") mountCover();
     const modelFrame = $("model-frame");
     if (modelFrame) {
       const p = currentProject();

@@ -181,6 +181,7 @@ Enregistre, appuie sur F5 : le projet apparaît sur la page Work (et sur l'accue
 | `year` | conseillé | Année, sans guillemets |
 | `featured` | non | `true` = affiché sur l'accueil (6 maximum, du plus récent au plus ancien) |
 | `seo` | conseillé | `title` et `description` affichés par Google |
+| `coverVideo` | non | Vidéo muette en boucle affichée à la place de la couverture (mp4, moins de 5 Mo). `cover` reste nécessaire |
 | `coverAlt` | conseillé | Description de l'image de couverture |
 | `short` | conseillé | La ligne sous le nom du projet, sur l'accueil et la page Projets |
 | `team` | non | Qui a fait le reste, pour un projet d'équipe |
