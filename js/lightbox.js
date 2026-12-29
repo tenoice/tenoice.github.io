@@ -8,21 +8,20 @@
 
   let dialog, image, caption, counter, btnClose, btnPrev, btnNext;
   let items = [], index = 0, opener = null, touchX = null;
-  const pad = (n) => String(n).padStart(2, "0");
 
   function build() {
     dialog = document.createElement("dialog");
     dialog.className = "lightbox";
     dialog.innerHTML = `
       <div class="lightbox__bar">
-        <span class="eyebrow lightbox__count"></span>
+        <span class="lightbox__count"></span>
         <button type="button" class="lightbox__btn" data-lb="close"></button>
       </div>
       <div class="lightbox__stage">
         <button type="button" class="lightbox__nav lightbox__nav--prev" data-lb="prev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
         <img alt="">
         <button type="button" class="lightbox__nav lightbox__nav--next" data-lb="next"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
-        <p class="lightbox__caption eyebrow"></p>
+        <p class="lightbox__caption"></p>
       </div>`;
     document.body.appendChild(dialog);
 
@@ -63,7 +62,7 @@
     image.src = it.src;
     image.alt = it.alt || "";
     caption.textContent = it.caption || "";
-    counter.textContent = `${pad(index + 1)} / ${pad(items.length)}`;
+    counter.textContent = `${index + 1} / ${items.length}`;
     btnPrev.hidden = btnNext.hidden = items.length < 2;
   }
 

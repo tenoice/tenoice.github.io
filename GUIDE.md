@@ -168,9 +168,15 @@ Enregistre, appuie sur F5 : le projet apparaît sur la page Work (et sur l'accue
 |---|---|---|
 | `slug` | **oui** | Identifiant unique = nom exact du dossier d'images. Il apparaît dans l'adresse de la page : `project.html?p=forest-spirit` |
 | `title` | **oui** | Titre affiché |
-| `category` | conseillé | `"Groom"` ou plusieurs : `["Character", "Groom"]`. Les filtres de la page Work se créent tout seuls à partir de ce que tu écris ici |
+| `category` | conseillé | `"Groom"` ou plusieurs : `["Character", "Groom"]`. |
 | `year` | conseillé | Année, sans guillemets |
-| `featured` | non | `true` = affiché dans "Selected Work" sur l'accueil (6 maximum, dans l'ordre du fichier) |
+| `featured` | non | `true` = affiché sur l'accueil (6 maximum, du plus récent au plus ancien) |
+| `short` | conseillé | La ligne sous le nom du projet, sur l'accueil et la page Projets |
+| `team` | non | Qui a fait le reste, pour un projet d'équipe |
+| `passes` | non | Curseur « du maillage au pelage » : des images de même cadrage, dans l'ordre (exemple : la lionne) |
+| `challenges` | non | Difficultés rencontrées et solutions : une liste de `title` + `text` |
+| `references` | non | Tes références, en texte |
+| `model` | non | Un modèle 3D `.glb` léger, que le visiteur peut tourner |
 | `listed` | non | `false` = la page existe mais n'apparaît ni sur l'accueil ni dans Work (c'est le cas de la page de ta démo, ouverte par le bouton sous la vidéo) |
 | `videosFirst` | non | `true` = la section vidéo s'affiche avant la galerie |
 | `context` | non | École, perso, client… |
@@ -178,7 +184,7 @@ Enregistre, appuie sur F5 : le projet apparaît sur la page Work (et sur l'accue
 | `software` | non | Liste des logiciels |
 | `description` | non | Texte de présentation (`\n\n` = nouveau paragraphe) |
 | `cover` | conseillé | Grande image du haut |
-| `thumbnail` | non | Vignette des grilles. Si absente, la cover est utilisée (recadrée) |
+| `thumbnail` | non | N'est plus affichée depuis la refonte : la cover sert partout |
 | `gallery` | non | Liste d'images. Voir détails ci-dessous |
 | `videos` | non | Liste de vidéos. La section est masquée si la liste est vide |
 | `breakdown` | non | Étapes de fabrication. La section est masquée si `[]` ou absente |
@@ -250,17 +256,8 @@ Les images sont chargées en différé (*lazy-loading*) : seules celles visibles
 
 ## 6. Changer la couleur, les polices, les textes et les liens
 
-### La couleur d'accent
-Ouvre `css/style.css`. Ligne 13 :
-
-```css
-  --accent: #FF5A36;          /* ← TA COULEUR D'ACCENT */
-```
-
-Remplace `#FF5A36` par le code de ta couleur (trouve-le sur **coolors.co** ou avec la pipette de Photoshop). Elle change partout d'un coup.
-Choisis une couleur assez **lumineuse** pour rester lisible sur le fond sombre. Si elle est très claire (jaune, vert pâle), garde `--on-accent` foncé ; si elle est sombre, mets `--on-accent: #ECE9E2;`.
-
-Les autres couleurs (fond, texte, gris) sont juste en dessous, si un jour tu veux les ajuster.
+### Les couleurs
+Le site est noir et blanc : la couleur vient de tes rendus. Le fond, le texte et les gris sont au début de `css/style.css`, dans `:root`.
 
 ### Les polices
 Les polices sont **hébergées sur ton site** (dossier `assets/fonts`), et non chargées depuis Google. Ainsi, aucune donnée de tes visiteurs n'est envoyée à un tiers, ce qui t'évite un bandeau de consentement (RGPD).
@@ -269,9 +266,9 @@ Pour changer de police, le plus simple est de me le demander. Si tu veux le fair
 1. Va sur **gwfh.mranftl.com/fonts** (google-webfonts-helper, gratuit), cherche la police, coche « latin » et « latin-ext », puis télécharge les fichiers `.woff2`.
 2. Dépose-les dans `assets/fonts/`.
 3. En haut de `css/style.css`, remplace les blocs `@font-face` de l'ancienne police par ceux que fournit le site (en corrigeant le chemin en `../assets/fonts/…`).
-4. Remplace le nom de la police dans `--font-hero`, `--font-display` ou `--font-body`.
+4. Remplace le nom de la police dans `--display` ou `--body`.
 
-Polices actuelles : **Anton** (ton nom sur l'accueil, dans le style du carton de ta démo, réglable avec `--font-hero`), **Bricolage Grotesque** (titres en très gras + texte), **Geist Mono** (petites étiquettes).
+Polices actuelles : **Anton** (nom et titres, comme dans ta démo) et **Noto Sans** (le texte).
 La graisse des titres se règle avec `--display-weight` (de 600, plus léger, à 800, très gras).
 Autres polices grasses gratuites qui iraient bien : **Syne**, **Unbounded**, **Archivo**, **Familjen Grotesk**.
 
@@ -279,7 +276,8 @@ Autres polices grasses gratuites qui iraient bien : **Syne**, **Unbounded**, **A
 Tout est dans `data/site.js`, rangé par section et commenté :
 
 - `name` : ton nom tel qu'il s'affiche partout. Dans le grand titre de l'accueil, chaque mot flotte séparément
-- `heroImage` : l'image qui flotte à droite de ton nom sur l'accueil (ses bords se fondent automatiquement dans le fond). `""` pour la retirer : le nom, les icônes et l'accroche sont alors centrés (c'est le réglage actuel ; le visage de Neytiri reste disponible dans `assets/images/hero.webp`)
+- `hero` : la vidéo muette derrière ton nom sur l'accueil (`assets/video/hero.mp4`) et son image fixe
+- `status` : ta situation, sous ton rôle. `availability` : la phrase en bas de chaque page
 - `tools` : les icônes des logiciels sous ton nom. Pour en ajouter une, dépose un PNG carré clair sur fond transparent dans `assets/images/tools/` et copie une ligne `{ name: "...", icon: "..." },`
 - `role`, `tagline` : ton titre et ta phrase d'accroche (provisoire, à réécrire)
 - `email`, `location`
@@ -289,7 +287,7 @@ Tout est dans `data/site.js`, rangé par section et commenté :
 - `ui` : tous les petits textes de l'interface (menus, boutons) en anglais **et** en français
 
 ### La langue
-- `defaultLang: "en"` : langue affichée à la première visite.
+- `defaultLang: "auto"` : français si le navigateur du visiteur est en français, anglais sinon. Le choix du visiteur est ensuite retenu.
 - `showLangSwitch: false` : cache le bouton EN / FR (le site reste en anglais).
 - Le choix du visiteur est mémorisé par son navigateur.
 
@@ -303,12 +301,12 @@ Tout est dans `data/site.js`, rangé par section et commenté :
 
 Dans `data/site.js`, bloc `showreel`.
 
-### Une vidéo en boucle (fichier)
-1. Exporte ta showreel en **MP4 (H.264)**, 1920 × 1080, **sans son** (elle tourne en muet), idéalement **moins de 15 Mo**. Le logiciel gratuit **HandBrake** fait ça très bien (préréglage « Fast 1080p30 », puis onglet Audio → retirer la piste).
+### Un fichier vidéo (réglage actuel)
+1. Exporte ta showreel en **MP4 (H.264)**, 1920 × 1080, avec le son.
 2. Nomme-la `showreel.mp4` et dépose-la dans `assets/video/`.
-3. Vérifie que `type: "video"` est bien écrit.
+3. `poster` est l'image affichée avant la lecture : `assets/video/showreel-poster.webp`.
 
-Elle se lit automatiquement, en boucle et en muet, avec un bouton Pause (et ne démarre pas toute seule chez les personnes qui ont réduit les animations dans leur système). Tu peux ajouter une image d'attente : `poster: "assets/video/poster.webp"`.
+Elle se lance avec le son quand le visiteur clique. Rien n'est téléchargé avant.
 
 ### Une vidéo YouTube ou Vimeo (conseillé si ta vidéo est lourde)
 ```js

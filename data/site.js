@@ -13,24 +13,25 @@ window.SITE = {
 
   /* ---------- Identité ---------- */
   name: "Lorenzo Brun Di Dia",   // chaque espace = un mot séparé dans le grand titre de l'accueil
-  role: {
-    en: "Character Artist & Groom Artist — 3D Generalist",
-    fr: "Character Artist & Groom Artist — Généraliste 3D",
-  },
-  // Phrase d'accroche provisoire : modifie-la librement.
+  role: { en: "Character & Groom Artist", fr: "Character & Groom Artist" },
+  status: { en: "Third-year student at ARTFX Montpellier", fr: "Étudiant en 3e année à ARTFX Montpellier" },
   tagline: {
     en: "I build believable characters, from the first sculpt to the last strand of hair.",
     fr: "Je crée des personnages crédibles, de la première sculpture à la dernière mèche de cheveux.",
   },
+  // Phrase affichée en bas de chaque page, au-dessus de l'email
+  availability: {
+    en: "Available for internships during school holidays.",
+    fr: "Disponible en stage pendant les vacances scolaires.",
+  },
   location: "Montpellier, France",
   email: "brundidialorenzo@gmail.com",
 
-  /* ---------- Accueil : image qui flotte à droite du nom ----------
-     "" = pas d'image : le nom et les icônes sont alors centrés.
-     Pour remettre le visage : heroImage: "assets/images/hero.webp" */
-  heroImage: "",
+  /* ---------- Accueil : vidéo muette derrière ton nom ----------
+     poster = image affichée pendant le chargement */
+  hero: { video: "assets/video/hero.mp4", poster: "assets/video/hero-poster.webp" },
 
-  /* ---------- Icônes des logiciels sous ton nom (ordre = ordre d'affichage) ----------
+  /* ---------- Icônes des logiciels (bas de l'accueil et bandeau des projets) (ordre = ordre d'affichage) ----------
      Icône : image carrée claire sur fond transparent (PNG), dans assets/images/tools/ */
   tools: [
     { name: "ZBrush",               icon: "assets/images/tools/zbrush.png" },
@@ -42,6 +43,8 @@ window.SITE = {
     { name: "Yeti",                 icon: "assets/images/tools/yeti.png" },
     { name: "Arnold",               icon: "assets/images/tools/arnold.png" },
     { name: "Houdini",              icon: "assets/images/tools/houdini.svg" },
+    { name: "Karma",                icon: "assets/images/tools/karma.png" },
+    { name: "V-Ray",                icon: "assets/images/tools/vray.png" },
   ],
 
   /* ---------- Réseaux (ordre = ordre d'affichage) ---------- */
@@ -52,7 +55,7 @@ window.SITE = {
   ],
 
   /* ---------- Langue ---------- */
-  defaultLang: "en",      // "en" ou "fr"
+  defaultLang: "auto",    // "auto" (langue du navigateur), "en" ou "fr"
   showLangSwitch: true,   // false pour cacher le bouton EN / FR
 
   /* ---------- Showreel / modèle 3D (page d'accueil) ----------
@@ -63,38 +66,34 @@ window.SITE = {
   showreel: {
     type: "video",
     video: "assets/video/showreel.mp4",
-    poster: "",                              // image affichée avant la lecture (optionnel)
+    poster: "assets/video/showreel-poster.webp",   // image affichée avant la lecture (optionnel)
     model: "assets/models/character.glb",
     label: { en: "Demoreel 2026", fr: "Demoreel 2026" },
     page: "demoreel-2026",                   // slug du projet ouvert par le bouton sous la vidéo ("" = pas de bouton)
   },
 
   /* ---------- Page d'accueil ---------- */
-  featuredLimit: 6,       // nombre max de projets dans "Selected Work"
-
-  /* ---------- Ordre des filtres sur la page Work ----------
-     Les catégories absentes de cette liste s'ajoutent automatiquement à la fin. */
-  categoriesOrder: ["Character", "Groom", "Personal", "School"],
+  featuredLimit: 6,       // nombre max de projets sur l'accueil
 
   /* ---------- Page About ---------- */
   about: {
     portrait: "assets/images/about/portrait.webp",   // ta photo (format portrait 4:5)
     bio: {
-      en: "I'm a third-year Character Design student at ARTFX in Montpellier. As a 3D generalist I work across the whole pipeline — modeling, sculpting, texturing, lookdev, lighting and rendering — with a particular focus on character design and grooming: hair, fur, and everything that makes a creature feel alive.\n\nI care about anatomy, silhouette and the small details that sell a character up close.",
-      fr: "Je suis étudiant en 3e année de Character Design à ARTFX Montpellier. Généraliste 3D, je travaille sur tout le pipeline — modélisation, sculpture, texturing, lookdev, éclairage et rendu — avec une spécialisation en character design et en groom : cheveux, poils, fourrure, tout ce qui rend une créature vivante.\n\nJ'accorde une grande importance à l'anatomie, à la silhouette et aux petits détails qui rendent un personnage crédible de près.",
+      en: "I'm a third-year Character Design student at ARTFX in Montpellier. I sculpt characters and creatures, then I groom them: hair, fur, and the way it all moves.\n\nI have always loved drawing fantastic animals. I discovered 3D first and got interested in FX. When I found out I had a feel for sculpting, I moved to character design, and grooming let me combine the two: sculpting on one side, simulation on the other.",
+      fr: "Je suis étudiant en 3e année de Character Design à ARTFX Montpellier. Je sculpte des personnages et des créatures, puis je m'occupe de leur groom : cheveux, fourrure, et la façon dont tout cela bouge.\n\nJ'ai toujours aimé dessiner des animaux fantastiques. J'ai d'abord découvert la 3D et je me suis intéressé aux FX. Quand je me suis découvert une facilité pour la sculpture, je suis passé au character design. Le groom m'a permis de réunir les deux : la sculpture d'un côté, la simulation de l'autre.",
     },
     education: [
       {
-        years: "2024 — present",
-        school: "ARTFX — Montpellier",
-        title: { en: "Character Design (3D) — 3rd year", fr: "Character Design (3D) — 3e année" },
+        years: { en: "Since 2024", fr: "Depuis 2024" },
+        school: "ARTFX Montpellier",
+        title: { en: "Character Design (3D), third year", fr: "Character Design (3D), 3e année" },
       },
     ],
     skills: {
-      en: ["Character modeling & sculpting", "Grooming — hair, fur, facial hair", "Texturing & lookdev", "Retopology & UVs", "Lighting & rendering", "Full 3D pipeline"],
-      fr: ["Modélisation & sculpture de personnages", "Groom — cheveux, fourrure, pilosité", "Texturing & lookdev", "Retopologie & UVs", "Éclairage & rendu", "Pipeline 3D complet"],
+      en: ["Character modeling & sculpting", "Grooming: hair, fur, facial hair", "Texturing & lookdev", "Retopology & UVs", "Lighting & rendering", "Full 3D pipeline"],
+      fr: ["Modélisation & sculpture de personnages", "Groom : cheveux, fourrure, pilosité", "Texturing & lookdev", "Retopologie & UVs", "Éclairage & rendu", "Pipeline 3D complet"],
     },
-    software: ["Maya", "ZBrush", "Substance 3D Painter", "Yeti", "Houdini", "Blender", "Arnold", "Nuke", "DaVinci Resolve"],
+    software: ["Maya", "ZBrush", "Substance 3D Painter", "Yeti", "Houdini", "Blender", "Arnold", "Karma", "V-Ray", "Nuke", "DaVinci Resolve"],
     languages: { en: "French (native), English (professional)", fr: "Français (natif), anglais (professionnel)" },
     cv: "",                                  // "" = pas de bouton CV. Pour l'afficher : "assets/cv/Lorenzo-Brun-Di-Dia-CV.pdf"
   },
@@ -106,33 +105,34 @@ window.SITE = {
   contact: {
     formspreeId: "",
     intro: {
-      en: "This site is simply a place to share what I make. If you'd like to talk characters, grooms or creatures — or just say hi — my inbox is open.",
-      fr: "Ce site sert simplement à partager ce que je fais. Si tu veux parler personnages, groom ou créatures — ou juste dire bonjour — ma boîte mail est ouverte.",
+      en: "I'm looking for internships during school holidays. To talk characters, grooms or creatures, or just to say hello, write to me.",
+      fr: "Je cherche des stages pendant les vacances scolaires. Pour parler personnages, groom ou créatures, ou simplement dire bonjour, écrivez-moi.",
     },
   },
 
   /* ---------- Textes de l'interface (menus, boutons…) ---------- */
   ui: {
     en: {
+      reel_play: "Play with sound", team: "Team", challenges: "Challenges", references: "References", model: "3D model", new_tab: "new tab",
       nav_work: "Work", nav_about: "About", nav_contact: "Contact", menu: "Menu", close: "Close",
       skip: "Skip to content", portfolio: "Portfolio",
       selected_work: "Selected Work", all_projects: "All projects", view_project: "View project",
       work_title: "Work", filter_all: "All", filter_label: "Filter projects by category",
       overview: "Overview", drag_rotate: "Drag to rotate",
       year: "Year", role: "Role", software: "Software", context: "Context", category: "Category",
-      gallery: "Gallery", videos: "Video", breakdown: "Breakdown",
+      gallery: "Gallery", videos: "Video", breakdown: "Making of",
       prev: "Previous project", next: "Next project", back_to_work: "Back to all projects",
       not_found: "This project doesn't exist (yet).",
       about_title: "About", education: "Education", skills: "Skills", languages: "Languages",
       download_cv: "Download CV (PDF)",
-      contact_title: "Let's talk.", email: "Email", elsewhere: "Elsewhere", copy: "Copy", copied: "Copied",
+      contact_title: "Contact", email: "Email", elsewhere: "Elsewhere", copy: "Copy address", copied: "Copied",
       form_title: "Or send a message", form_name: "Name", form_email: "Your email", form_message: "Message",
-      form_send: "Send message", form_sending: "Sending…", form_ok: "Thanks — your message has been sent.",
+      form_send: "Send message", form_sending: "Sending…", form_ok: "Thanks, your message has been sent.",
       form_error: "Something went wrong. Please email me directly.",
       placeholder: "Your render here", placeholder_video: "Your video here", placeholder_portrait: "Your portrait here",
       showreel_soon: "Showreel coming soon", model_soon: "3D model coming soon",
-      pause: "Pause video", play: "Play video", sound_on: "Sound on", sound_off: "Sound off",
-      reel_page: "Demoreel breakdown",
+      pause: "Pause", play: "Play", sound_on: "Sound on", sound_off: "Sound off",
+      reel_page: "See what is in the demoreel, shot by shot",
       embed_play: "Play video", embed_note: "Playing loads the video from {provider}, which may collect data about you.",
       form_privacy: "Your name, email and message are sent through Formspree (formspree.io) and used only to reply to you —",
       compare_before: "Before", compare_after: "After", compare_label: "Before / after comparison",
@@ -141,25 +141,26 @@ window.SITE = {
       legal_nav: "Legal", legal_link: "Legal notice & privacy", terms_link: "Terms of use", updated: "Last updated",
     },
     fr: {
+      reel_play: "Lire avec le son", team: "Équipe", challenges: "Difficultés", references: "Références", model: "Modèle 3D", new_tab: "nouvel onglet",
       nav_work: "Projets", nav_about: "À propos", nav_contact: "Contact", menu: "Menu", close: "Fermer",
       skip: "Aller au contenu", portfolio: "Portfolio",
       selected_work: "Projets choisis", all_projects: "Tous les projets", view_project: "Voir le projet",
       work_title: "Projets", filter_all: "Tous", filter_label: "Filtrer les projets par catégorie",
       overview: "Aperçu", drag_rotate: "Glisse pour tourner",
       year: "Année", role: "Rôle", software: "Logiciels", context: "Contexte", category: "Catégorie",
-      gallery: "Galerie", videos: "Vidéo", breakdown: "Breakdown",
+      gallery: "Galerie", videos: "Vidéo", breakdown: "Fabrication",
       prev: "Projet précédent", next: "Projet suivant", back_to_work: "Retour aux projets",
       not_found: "Ce projet n'existe pas (encore).",
       about_title: "À propos", education: "Formation", skills: "Compétences", languages: "Langues",
       download_cv: "Télécharger mon CV (PDF)",
-      contact_title: "Parlons-en.", email: "Email", elsewhere: "Ailleurs", copy: "Copier", copied: "Copié",
+      contact_title: "Contact", email: "Email", elsewhere: "Ailleurs", copy: "Copier l'adresse", copied: "Copié",
       form_title: "Ou envoie un message", form_name: "Nom", form_email: "Ton email", form_message: "Message",
-      form_send: "Envoyer", form_sending: "Envoi…", form_ok: "Merci — ton message a bien été envoyé.",
+      form_send: "Envoyer", form_sending: "Envoi…", form_ok: "Merci, votre message a bien été envoyé.",
       form_error: "Une erreur est survenue. Écris-moi directement par email.",
       placeholder: "Ton rendu ici", placeholder_video: "Ta vidéo ici", placeholder_portrait: "Ta photo ici",
       showreel_soon: "Showreel bientôt disponible", model_soon: "Modèle 3D bientôt disponible",
-      pause: "Mettre en pause", play: "Lire la vidéo", sound_on: "Activer le son", sound_off: "Couper le son",
-      reel_page: "Détails de la démo",
+      pause: "Pause", play: "Lecture", sound_on: "Activer le son", sound_off: "Couper le son",
+      reel_page: "Voir le détail de la demoreel",
       embed_play: "Lire la vidéo", embed_note: "La lecture charge la vidéo depuis {provider}, qui peut collecter des données vous concernant.",
       form_privacy: "Tes nom, email et message sont transmis via Formspree (formspree.io) et servent uniquement à te répondre —",
       compare_before: "Avant", compare_after: "Après", compare_label: "Comparaison avant / après",

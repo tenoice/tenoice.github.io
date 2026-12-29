@@ -2,6 +2,7 @@ Polices utilisées sur ce site — toutes distribuées sous licence SIL Open Fon
 (texte complet : https://openfontlicense.org/open-font-license-official-text/)
 
 - Anton — Copyright The Anton Project Authors (Vernon Adams)
+- Noto Sans — Copyright The Noto Project Authors (Google)
 - Bricolage Grotesque — Copyright The Bricolage Grotesque Project Authors (Mathieu Triay)
 - Geist Mono — Copyright Vercel, in collaboration with basement.studio
 

@@ -21,42 +21,95 @@
 window.PROJECTS = [
 
   /* ------------------------------------------------------------------
+     LIONNE
+     ------------------------------------------------------------------ */
+  {
+    slug: "lionne",
+    title: { en: "Lioness", fr: "Lionne" },
+    short: { en: "Character, groom and fur simulation", fr: "Personnage, groom et simulation du pelage" },
+    category: ["Character", "Groom"],
+    year: 2026,
+    date: "2026-12",
+    featured: true,
+    context: { en: "Team project", fr: "Projet d'équipe" },
+    role: { en: "Character, groom, fur simulation", fr: "Personnage, groom, simulation du pelage" },
+    team: { en: "Environment, FX and animation by the rest of the team", fr: "Environnement, FX et animation par le reste de l'équipe" },   // à compléter avec les noms
+    software: ["Blender", "Substance 3D Painter", "Houdini", "Karma", "Nuke"],
+    description: {
+      en: "A lioness built for close-ups. I'm in charge of the character, the groom and the fur simulation.\n\nThe coat is made in Houdini, area by area: body, neck and belly, face, ears, whiskers. Each area has its own guides, so the direction, length and density of the hair can be adjusted without touching the rest. The simulation then moves those guides, and the hair follows.\n\nThe images on this page are presentation renders, made to judge the coat in plain light.",
+      fr: "Une lionne pensée pour les gros plans. Je m'occupe du personnage, du groom et de la simulation du pelage.\n\nLe pelage est fait dans Houdini, zone par zone : corps, cou et ventre, visage, oreilles, moustaches. Chaque zone a ses propres guides, ce qui permet de régler la direction, la longueur et la densité des poils sans toucher au reste. La simulation anime ensuite ces guides, et le poil suit.\n\nLes images de cette page sont des rendus de présentation, faits pour juger le pelage en pleine lumière.",
+    },
+    cover: "cover.webp",
+    thumbnail: "cover.webp",
+    // passes = curseur : des images de MÊME cadrage qui se recouvrent l'une après l'autre
+    passes: {
+      title: { en: "From mesh to fur", fr: "Du maillage au pelage" },
+      images: [
+        { src: "pass-mesh.webp",   size: "1440x810", name: { en: "Model", fr: "Modèle" } },
+        { src: "pass-guides.webp", size: "1440x810", name: { en: "Guides", fr: "Guides" } },
+        { src: "pass-fur.webp",    size: "1440x810", name: { en: "Fur", fr: "Pelage" } },
+        { src: "pass-final.webp",  size: "1440x810", name: { en: "Final", fr: "Final" } },
+      ],
+    },
+    videosFirst: true,
+    videos: [
+      { url: "turn.mp4",    poster: "turn.webp", loop: true, caption: { en: "Turntable", fr: "Turntable" } },
+      { url: "lookdev.mp4", poster: "wide.webp",  loop: true, caption: { en: "Lookdev", fr: "Lookdev" } },
+    ],
+    gallery: [
+      { src: "portrait-open.webp", size: "1920x1080" },
+      { src: "portrait-side.webp", size: "1920x1080" },
+    ],
+    breakdown: [],
+    challenges: [
+      { title: { en: "A face that looked thin", fr: "Un visage trop clairsemé" },
+        text: { en: "Adding hair did nothing. The density map was holding the face back: I repainted it, since a face needs more density than a body.", fr: "Ajouter des poils ne changeait rien. C'est la carte de densité qui bridait le visage : je l'ai repeinte, car un visage demande plus de densité que le corps." } },
+      { title: { en: "Skin showing through", fr: "La peau visible entre les poils" },
+        text: { en: "I tinted the skin with the colour of the coat. The small gaps disappear, and skin stays visible only where it is on a real lioness: nose, lips, eyelids, ears.", fr: "J'ai teinté la peau de la couleur du pelage. Les petits trous disparaissent, et la peau ne reste visible que là où elle l'est chez une vraie lionne : nez, lèvres, paupières, oreilles." } },
+      { title: { en: "Hair that stretched", fr: "Des poils qui s'allongeaient" },
+        text: { en: "When the neck turned, the deformation of the skin stretched the hair. Its length is now locked for the whole animation.", fr: "Quand le cou tournait, la déformation de la peau étirait les poils. Leur longueur est maintenant bloquée pendant toute l'animation." } },
+    ],
+    references: { en: "Footage of real lionesses, for the way the coat lies, its colour from one area to the next, and the posture.", fr: "Des vidéos de vraies lionnes, pour l'orientation du pelage, ses variations de couleur d'une zone à l'autre et la posture." },
+  },
+
+  /* ------------------------------------------------------------------
      DEMOREEL 2026 — images extraites de la démo (à remplacer par
      des rendus HD quand tu veux, en gardant les mêmes noms)
      ------------------------------------------------------------------ */
   {
     slug: "demoreel-2026",
     title: "Demoreel 2026",
+    short: { en: "Second-year work at ARTFX", fr: "Travaux de 2e année à ARTFX" },
     category: ["Demoreel", "School", "Personal"],
     year: 2026,
     listed: false,                            // n'apparaît ni sur l'accueil ni dans Work : on y accède par le bouton sous la démo
     featured: false,
-    context: { en: "Second-year demoreel — ARTFX", fr: "Démo de 2e année — ARTFX" },
+    context: { en: "Second-year demoreel, ARTFX", fr: "Démo de 2e année, ARTFX" },
     role: { en: "Character, groom, texturing, assets, lighting, rendering", fr: "Character, groom, texturing, assets, éclairage, rendu" },
     software: ["Maya", "Blender", "ZBrush", "Substance 3D Painter", "Yeti", "Arnold", "Nuke", "DaVinci Resolve"],
     description: {
-      en: "A mix of personal projects and second-year work from ARTFX. Proud of how this one turned out.\n\nMy main focus was creature design and CFX, especially grooming with Yeti (Peregrine Labs). This direction grew out of the Neytiri project — a real challenge given my lack of experience with this type of workflow, but still my personal favorite to this day.",
-      fr: "Un mélange de projets personnels et de travaux de 2e année à ARTFX. Je suis fier du résultat.\n\nJe me suis surtout concentré sur le creature design et le CFX, en particulier le groom avec Yeti (Peregrine Labs). Cette direction est née du projet Neytiri — un vrai défi vu mon manque d'expérience sur ce type de workflow, mais qui reste encore aujourd'hui mon préféré.",
+      en: "A mix of personal projects and second-year work from ARTFX. Proud of how this one turned out.\n\nMy main focus was creature design and CFX, especially grooming with Yeti (Peregrine Labs). That direction grew out of the Neytiri project.",
+      fr: "Un mélange de projets personnels et de travaux de 2e année à ARTFX. Je suis fier du résultat.\n\nJe me suis surtout concentré sur le creature design et le CFX, en particulier le groom avec Yeti (Peregrine Labs). Cette direction est née du projet Neytiri.",
     },
     cover: "cover.webp",
     thumbnail: "thumb.webp",
     videosFirst: true,                        // la vidéo s'affiche avant la galerie
     videos: [
-      { url: "assets/video/showreel.mp4", caption: "Demoreel 2026" },
+      { url: "assets/video/showreel.mp4", poster: "assets/video/showreel-poster.webp", caption: "Demoreel 2026" },
     ],
     gallery: [
-      { src: "05-neytiri.webp",          size: "1920x804", caption: "Neytiri — sculpt, texturing, groom" },
+      { src: "05-neytiri.webp",          size: "1920x804", caption: "Neytiri: sculpt, texturing, groom" },
       { src: "06-neytiri-closeup.webp",  size: "1920x804" },
-      { src: "01-sinraptor.webp",        size: "1920x804", caption: "Sinraptor — all aspects" },
-      { src: "03-alien.webp",            size: "1920x804", caption: "Alien — Out of Sight" },
-      { src: "02-phoenix.webp",          size: "1920x804", caption: "Phoenix — Encapsulated World" },
-      { src: "04-formule1.webp",         size: "1920x804", caption: "Formule 1 — hard surface" },
-      { src: "07-diorama.webp",          size: "1920x804", caption: "Diorama — hard surface & comp" },
+      { src: "01-sinraptor.webp",        size: "1920x804", caption: "Sinraptor: full pipeline" },
+      { src: "03-alien.webp",            size: "1920x804", caption: { en: "Alien, Out of Sight: texturing, and sculpt with Nicolas Piedallu", fr: "Alien, Out of Sight : texturing, et sculpt avec Nicolas Piedallu" } },
+      { src: "02-phoenix.webp",          size: "1920x804", caption: "Phoenix, Encapsulated World" },
+      { src: "04-formule1.webp",         size: "1920x804", caption: "Formule 1: hard surface" },
+      { src: "07-diorama.webp",          size: "1920x804", caption: "Diorama: hard surface, comp" },
     ],
     breakdown: [
-      { title: "Neytiri — groom", text: { en: "Grayscale, wireframe, guide curves, strand IDs and groom beauty.", fr: "Grayscale, wireframe, courbes guides, strand IDs et beauty du groom." },
+      { title: "Neytiri, groom", text: { en: "Grayscale, wireframe, guide curves, strand IDs and groom beauty.", fr: "Grayscale, wireframe, courbes guides, strand IDs et beauty du groom." },
         images: [{ src: "bd-neytiri-groom.webp", size: "1920x804" }] },
-      { title: "Sinraptor — rig & anim", text: { en: "Final animation, controls, joints and alpha passes.", fr: "Animation finale, contrôleurs, joints et passes alpha." },
+      { title: "Sinraptor, rig & anim", text: { en: "Final animation, controls, joints and alpha passes.", fr: "Animation finale, contrôleurs, joints et passes alpha." },
         images: [{ src: "bd-sinraptor-rig.webp", size: "1920x804" }] },
     ],
   },
@@ -67,6 +120,7 @@ window.PROJECTS = [
   {
     slug: "neytiri",
     title: "Neytiri",
+    short: { en: "Sculpt, texturing and groom", fr: "Sculpt, texturing et groom" },
     category: ["Character", "Groom", "Personal"],
     year: 2025,
     date: "2025-12",                          // année-mois : sert à classer les projets (le plus récent en haut)
@@ -75,8 +129,8 @@ window.PROJECTS = [
     role: { en: "Sculpt, texturing, groom, compositing", fr: "Sculpt, texturing, groom, compositing" },
     software: ["Maya", "ZBrush", "Substance 3D Painter", "Yeti", "Arnold", "Nuke"],   // à vérifier
     description: {
-      en: "A character study of Neytiri from Avatar — sculpt, textures and a full braided groom.\n\nThis is the project where my focus on creature work and CFX began: my first real groom in Yeti (Peregrine Labs). A real challenge given how new this workflow was to me, but still my personal favorite to this day.",
-      fr: "Une étude de personnage de Neytiri, d'Avatar — sculpt, textures et un groom complet de tresses.\n\nC'est le projet qui a lancé mon intérêt pour le travail de créature et le CFX : mon premier vrai groom sous Yeti (Peregrine Labs). Un vrai défi vu la nouveauté de ce workflow pour moi, mais qui reste encore aujourd'hui mon projet préféré.",
+      en: "A character study of Neytiri from Avatar: sculpt, textures and a full braided groom.\n\nThis is the project where my focus on creature work and CFX began: my first real groom in Yeti (Peregrine Labs). The workflow was entirely new to me.",
+      fr: "Une étude de personnage de Neytiri, d'Avatar : sculpt, textures et un groom complet de tresses.\n\nC'est le projet qui a lancé mon intérêt pour le travail de créature et le CFX : mon premier vrai groom sous Yeti (Peregrine Labs). Tout, dans ce workflow, était nouveau pour moi.",
     },
     cover: "cover.webp",
     thumbnail: "thumb.webp",
@@ -94,7 +148,7 @@ window.PROJECTS = [
           { src: "bd-textured-front.webp", size: "1000x804", half: true },
           { src: "bd-textured-34.webp",    size: "1000x804", half: true },
         ] },
-      { title: "Compositing", text: { en: "Drag the line: final comp on the left, render before compositing on the right.", fr: "Fais glisser la ligne : compositing final à gauche, rendu avant compositing à droite." },
+      { title: "Compositing", text: { en: "Final comp on the left, render before compositing on the right.", fr: "Compositing final à gauche, rendu avant compositing à droite." },
         // compare = slider avant / après (l'« avant » s'affiche à droite)
         compare: { before: "bd-comp-before.webp", after: "bd-comp-after.webp", size: "1920x804" } },
     ],
@@ -106,13 +160,13 @@ window.PROJECTS = [
   {
     slug: "sinraptor",
     title: "Sinraptor",
+    short: { en: "Full pipeline, from sculpt to comp", fr: "Pipeline complet, du sculpt au compositing" },
     category: ["Character", "Personal"],
     year: 2026,
     date: "2026-02",
-    order: 1,                                 // placé en dernier, après Neytiri (malgré sa date plus récente)
     featured: true,
     context: { en: "Personal project", fr: "Projet personnel" },
-    role: { en: "Full pipeline — sculpt, retopo, texturing, rig, animation, environment, render & comp", fr: "Pipeline complet — sculpt, retopo, texturing, rig, animation, environnement, rendu & comp" },
+    role: { en: "Full pipeline: sculpt, retopo, texturing, rig, animation, environment, render & comp", fr: "Pipeline complet : sculpt, retopo, texturing, rig, animation, environnement, rendu & comp" },
     software: ["ZBrush", "Substance 3D Painter", "Blender", "Nuke"],
     description: {
       en: "A full Sinraptor, from first sculpt to final shot. I handled the entire production pipeline: sculpting and modeling, then retopology and baking for a clean, optimized mesh. I then designed the rig and animated the creature to truly bring it to life.\n\nFor the texturing, I combined Substance Painter with hand-painted details in Blender. I also used Blender to build the environment, and handled the compositing in Nuke to achieve the final look. This end-to-end workflow allowed me to push the realism of the skin and the overall integration of the shot.",
@@ -162,21 +216,24 @@ window.PROJECTS = [
   {
     slug: "n7-t1-2",
     title: "N7-T1.2",
+    short: { en: "Hard surface, from concept to render", fr: "Hard surface, du concept au rendu" },
     category: ["Hard Surface"],
     year: 2026,                               // à vérifier
     date: "2026-11",                          // projet le plus récent (mois à confirmer)
     featured: true,
     // context: "School project — ARTFX",     // à compléter : école ou perso ?
     role: { en: "Concept, modeling, UVs, texturing, lookdev, rendering", fr: "Concept, modélisation, UVs, texturing, lookdev, rendu" },
-    // software: ["Maya", "ZBrush", "Substance 3D Painter"],   // à compléter
+    software: ["ZBrush", "Maya", "Substance 3D Painter", "Arnold"],
     description: {
       en: "A sci-fi helmet, taken from concept to final render.\n\nI gathered helmets with organic, almost insect-like shapes, and technical designs with tubes, respirators and side modules. From the organic references, I kept the fluid volumes and a separate jaw, so the helmet reads as a shell rather than military gear. The technical helmets gave me the round ear module and the rear nozzle. For the palette, I chose an almost fully black base with two turquoise sensors on the forehead and a dark amber visor, finished with a fine mesh texture that echoes the respirator grilles.",
       fr: "Un casque de science-fiction, mené du concept jusqu'au rendu final.\n\nJ'ai rassemblé des casques aux formes organiques, presque insectoïdes, et des designs techniques avec tubes, respirateurs et modules latéraux. Des références organiques, j'ai gardé les volumes fluides et une mâchoire séparée, pour que le casque se lise comme une carapace plutôt que comme un équipement militaire. Les casques techniques m'ont donné le module d'oreille rond et la buse arrière. Pour la palette, j'ai choisi une base presque entièrement noire, deux capteurs turquoise sur le front et une visière ambre foncé, avec une fine texture de maille qui rappelle les grilles des respirateurs.",
     },
     cover: "cover-profile.webp",              // profil, rendu Karma XPU
     thumbnail: "thumb.webp",                  // affiche verticale
+    videosFirst: true,
+    videos: [{ url: "film.mp4", poster: "render-side.webp", caption: { en: "Presentation film", fr: "Film de présentation" } }],
     gallery: [
-      { src: "presentation.webp",     size: "2560x1440", caption: "N7-T1.2 — presentation" },
+      { src: "presentation.webp",     size: "2560x1440", caption: "N7-T1.2" },
       { src: "render-reveal.webp",  size: "2560x1440", caption: "Reveal" },
       { src: "render-shadow.webp",  size: "2560x1440", half: true, caption: "In the shadows" },
       { src: "render-side.webp",    size: "2560x1440", half: true, caption: "Side view" },
@@ -202,7 +259,7 @@ window.PROJECTS = [
           { src: "bd-mat-cables.webp",    size: "900x900", half: true, caption: "Cables / Caps" },
           { src: "bd-mat-glass.webp",     size: "900x900", half: true, caption: "Glass" },
         ] },
-      { title: "Visor", text: { en: "Drag the line: with visor on the left, without on the right.", fr: "Fais glisser la ligne : avec visière à gauche, sans visière à droite." },
+      { title: "Visor", text: { en: "With visor on the left, without on the right.", fr: "Avec visière à gauche, sans visière à droite." },
         compare: { before: "render-no-visor.webp", after: "render-visor.webp", size: "2560x1440" } },
     ],
   },
