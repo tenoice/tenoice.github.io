@@ -1,36 +1,15 @@
 <!doctype html>
-<!-- ============================================================
-     project.html — ne modifie pas ce fichier.
-     Le contenu de la page est construit automatiquement à partir de
-     data/site.js et data/projects.js (voir GUIDE.md).
-     ============================================================ -->
+<!-- Page écrite par construire.js : renvoie les anciennes adresses project.html?p=... vers les nouvelles. -->
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Project — Lorenzo Brun Di Dia</title>
-  <meta name="description" content="Lorenzo Brun Di Dia. Character &amp; Groom Artist, third-year student at ARTFX Montpellier. Characters, creatures and fur.">
-  <meta name="tdm-reservation" content="1">
-  <meta name="theme-color" content="#000000">
-  <meta property="og:title" content="Project — Lorenzo Brun Di Dia">
-  <meta property="og:description" content="Lorenzo Brun Di Dia. Character &amp; Groom Artist, third-year student at ARTFX Montpellier. Characters, creatures and fur.">
-  <meta property="og:type" content="website">
-  <meta property="og:image" content="https://lorenzobrundidia.com/assets/images/partage.jpg">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
-  <meta name="twitter:card" content="summary_large_image">
-  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="css/style.css?v=20261229-4">
-  <script src="data/site.js?v=20261229-4" defer></script>
-  <script src="data/projects.js?v=20261229-4" defer></script>
-  <script src="js/lightbox.js?v=20261229-4" defer></script>
-  <script src="js/app.js?v=20261229-4" defer></script>
+  <title>Lorenzo Brun Di Dia</title>
+  <link rel="canonical" href="https://lorenzobrundidia.com/work.html">
+  <script>
+    var p = (location.search.match(/[?&]p=([a-z0-9-]+)/) || [])[1], l;
+    try { l = localStorage.getItem("lang"); } catch (e) {}
+    location.replace(((l ? l === "fr" : /^fr/i.test(navigator.language)) ? "fr/" : "") + (["lionne","demoreel-2026","neytiri","sinraptor","n7-t1-2"].indexOf(p) < 0 ? "work.html" : "projects/" + p + ".html"));
+  </script>
 </head>
-<body data-page="project">
-  <a class="skip-link" href="#main">Skip to content</a>
-  <header class="site-header" id="site-header"></header>
-  <main id="main" tabindex="-1"><div id="page"></div></main>
-  <footer class="site-footer" id="site-footer"></footer>
-  <noscript><p class="container" style="padding:4rem 0">Please enable JavaScript to view this portfolio. Contact: brundidialorenzo@gmail.com</p></noscript>
-</body>
+<body><a href="work.html">Lorenzo Brun Di Dia</a></body>
 </html>

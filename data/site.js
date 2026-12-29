@@ -54,6 +54,32 @@ window.SITE = {
     { label: "Instagram",  url: "https://www.instagram.com/lorenzo__bdd/" },
   ],
 
+  /* ---------- Référencement (Google) ----------
+     title = titre de l'onglet et du résultat Google (60 caractères environ)
+     description = le texte sous le titre (155 caractères au plus)
+     googleVerification = code donné par Google Search Console (méthode « Balise HTML »), facultatif */
+  seo: {
+    googleVerification: "",
+    home: {
+      title: { en: "Lorenzo Brun Di Dia, 3D Character & Groom Artist", fr: "Lorenzo Brun Di Dia, Character & Groom Artist 3D" },
+      description: { en: "Portfolio of Lorenzo Brun Di Dia, character and groom artist studying at ARTFX Montpellier: 3D characters, creatures, hair and fur.", fr: "Portfolio de Lorenzo Brun Di Dia, character et groom artist, étudiant à ARTFX Montpellier : personnages 3D, créatures, cheveux et fourrure." },
+    },
+    work: {
+      title: { en: "3D character, creature and groom projects, Lorenzo Brun Di Dia", fr: "Projets 3D : personnages, créatures et groom, Lorenzo Brun Di Dia" },
+      description: { en: "Lioness, Sinraptor, Neytiri, N7-T1.2 helmet: 3D projects by Lorenzo Brun Di Dia, from sculpt to groom, lookdev and final render.", fr: "Lionne, Sinraptor, Neytiri, casque N7-T1.2 : les projets 3D de Lorenzo Brun Di Dia, du sculpt au groom, au lookdev et au rendu final." },
+    },
+    about: {
+      title: { en: "About Lorenzo Brun Di Dia, character artist at ARTFX", fr: "À propos de Lorenzo Brun Di Dia, character artist à ARTFX" },
+      description: { en: "Lorenzo Brun Di Dia is a third-year Character Design student at ARTFX Montpellier. Background, skills and software: ZBrush, Maya, Houdini, Yeti.", fr: "Lorenzo Brun Di Dia est étudiant en 3e année de Character Design à ARTFX Montpellier. Parcours, compétences et logiciels : ZBrush, Maya, Houdini, Yeti." },
+    },
+    contact: {
+      title: { en: "Contact Lorenzo Brun Di Dia, 3D character and groom artist", fr: "Contacter Lorenzo Brun Di Dia, character et groom artist 3D" },
+      description: { en: "Contact Lorenzo Brun Di Dia for an internship during school holidays or a 3D character, creature or groom project.", fr: "Contacter Lorenzo Brun Di Dia pour un stage pendant les vacances scolaires ou un projet de personnage, de créature ou de groom 3D." },
+    },
+    legal: { description: { en: "Legal notice and privacy policy of Lorenzo Brun Di Dia's portfolio.", fr: "Mentions légales et politique de confidentialité du portfolio de Lorenzo Brun Di Dia." } },
+    terms: { description: { en: "Terms of use of Lorenzo Brun Di Dia's portfolio.", fr: "Conditions d'utilisation du portfolio de Lorenzo Brun Di Dia." } },
+  },
+
   /* ---------- Langue ---------- */
   defaultLang: "auto",    // "auto" (langue du navigateur), "en" ou "fr"
   showLangSwitch: true,   // false pour cacher le bouton EN / FR

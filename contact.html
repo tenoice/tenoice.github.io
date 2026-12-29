@@ -1,37 +1,71 @@
 <!doctype html>
-<!-- ============================================================
-     contact.html — ne modifie pas ce fichier.
-     Le contenu de la page est construit automatiquement à partir de
-     data/site.js et data/projects.js (voir GUIDE.md).
-     ============================================================ -->
+<!-- Page écrite par construire.js : ne la modifie pas à la main, change data/ puis relance « Mettre a jour le site.bat ». -->
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Contact — Lorenzo Brun Di Dia</title>
-  <meta name="description" content="Lorenzo Brun Di Dia. Character &amp; Groom Artist, third-year student at ARTFX Montpellier. Characters, creatures and fur.">
+  <script>var l;try{l=localStorage.getItem("lang")}catch(e){}if(l?l==="fr":/^fr/i.test(navigator.language))location.replace("fr/contact.html"+location.hash);document.documentElement.classList.add("js")</script>
+  <title>Contact Lorenzo Brun Di Dia, 3D character and groom artist</title>
+  <meta name="description" content="Contact Lorenzo Brun Di Dia for an internship during school holidays or a 3D character, creature or groom project.">
+  <link rel="canonical" href="https://lorenzobrundidia.com/contact.html">
+  <link rel="alternate" hreflang="en" href="https://lorenzobrundidia.com/contact.html">
+  <link rel="alternate" hreflang="fr" href="https://lorenzobrundidia.com/fr/contact.html">
+  <link rel="alternate" hreflang="x-default" href="https://lorenzobrundidia.com/contact.html">
+  <meta property="og:url" content="https://lorenzobrundidia.com/contact.html">
   <meta name="tdm-reservation" content="1">
   <meta name="theme-color" content="#000000">
-  <meta property="og:title" content="Contact — Lorenzo Brun Di Dia">
-  <meta property="og:description" content="Lorenzo Brun Di Dia. Character &amp; Groom Artist, third-year student at ARTFX Montpellier. Characters, creatures and fur.">
+  <meta property="og:site_name" content="Lorenzo Brun Di Dia">
+  <meta property="og:title" content="Contact Lorenzo Brun Di Dia, 3D character and groom artist">
+  <meta property="og:description" content="Contact Lorenzo Brun Di Dia for an internship during school holidays or a 3D character, creature or groom project.">
   <meta property="og:type" content="website">
+  <meta property="og:locale" content="en_US">
   <meta property="og:image" content="https://lorenzobrundidia.com/assets/images/partage.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="canonical" href="https://lorenzobrundidia.com/contact.html">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="css/style.css?v=20261229-4">
-  <script src="data/site.js?v=20261229-4" defer></script>
-  <script src="data/projects.js?v=20261229-4" defer></script>
-  <script src="js/lightbox.js?v=20261229-4" defer></script>
-  <script src="js/app.js?v=20261229-4" defer></script>
+  <link rel="stylesheet" href="css/style.css?v=109433af">
+  <script src="data/site.js?v=109433af" defer></script>
+  <script src="data/projects.js?v=109433af" defer></script>
+  <script src="js/lightbox.js?v=109433af" defer></script>
+  <script src="js/app.js?v=109433af" defer onerror="document.documentElement.classList.remove('js')"></script>
 </head>
 <body data-page="contact">
-  <a class="skip-link" href="#main">Skip to content</a>
-  <header class="site-header" id="site-header"></header>
-  <main id="main" tabindex="-1"><div id="page"></div></main>
-  <footer class="site-footer" id="site-footer"></footer>
-  <noscript><p class="container" style="padding:4rem 0">Please enable JavaScript to view this portfolio. Contact: brundidialorenzo@gmail.com</p></noscript>
+  <a class="skip-link" href="contact.html#main">Skip to content</a>
+  <header class="site-header" id="site-header">
+      <div class="container site-header__inner">
+        <a class="brand" href="index.html">Lorenzo Brun Di Dia</a>
+        <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+        <nav class="nav" id="site-nav" aria-label="Menu">
+          <ul class="nav__list">
+            <li><a class="nav__link" href="work.html">Work</a></li><li><a class="nav__link" href="about.html">About</a></li><li><a class="nav__link" href="contact.html" aria-current="page">Contact</a></li>
+          </ul>
+          <div class="lang" role="group" aria-label="Language"><a href="contact.html" data-lang="en" lang="en" hreflang="en" aria-current="true">EN</a><a href="fr/contact.html" data-lang="fr" lang="fr" hreflang="fr">FR</a></div>
+        </nav>
+      </div></header>
+  <main id="main" tabindex="-1"><div id="page">
+      <section class="page-head container"><h1 class="title title--xl">Contact</h1></section>
+      <section class="container"><div class="contact">
+        <a class="mail" href="mailto:brundidialorenzo@gmail.com">brundidialorenzo@gmail.com</a>
+        <div class="contact__row">
+          <button class="btn" type="button" data-copy="brundidialorenzo@gmail.com">Copy address</button>
+          <span id="copy-status" role="status"></span>
+        </div>
+        <div class="contact__foot">
+          <div><p class="lead">I&#39;m looking for internships during school holidays. To talk characters, grooms or creatures, or just to say hello, write to me.</p></div>
+          <ul class="socials socials--big"><li><a href="https://www.artstation.com/lorenzo_brun" target="_blank" rel="noopener">ArtStation<span class="visually-hidden"> (new tab)</span></a></li><li><a href="https://www.linkedin.com/in/lorenzobrun/" target="_blank" rel="noopener">LinkedIn<span class="visually-hidden"> (new tab)</span></a></li><li><a href="https://www.instagram.com/lorenzo__bdd/" target="_blank" rel="noopener">Instagram<span class="visually-hidden"> (new tab)</span></a></li></ul>
+        </div>
+      </div></section></div></main>
+  <footer class="site-footer" id="site-footer">
+      <div class="container">
+        <div class="site-footer__bottom">
+          <span>© <span id="year">2026</span> Lorenzo Brun Di Dia</span>
+          <nav class="site-footer__legal" aria-label="Legal">
+            <a class="link" href="legal.html">Legal notice &amp; privacy</a>
+            <a class="link" href="terms.html">Terms of use</a>
+          </nav>
+          <a class="link" href="contact.html#main">Back to top</a>
+        </div>
+      </div></footer>
 </body>
 </html>

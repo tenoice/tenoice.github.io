@@ -1,36 +1,61 @@
 <!doctype html>
-<!-- ============================================================
-     404.html — ne modifie pas ce fichier.
-     Le contenu de la page est construit automatiquement à partir de
-     data/site.js et data/projects.js (voir GUIDE.md).
-     ============================================================ -->
+<!-- Page écrite par construire.js : ne la modifie pas à la main, change data/ puis relance « Mettre a jour le site.bat ». -->
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>404 — Lorenzo Brun Di Dia</title>
-  <meta name="description" content="Lorenzo Brun Di Dia. Character &amp; Groom Artist, third-year student at ARTFX Montpellier. Characters, creatures and fur.">
+  <base href="/">
+  <script>document.documentElement.classList.add("js")</script>
+  <title>404, Lorenzo Brun Di Dia</title>
+  <meta name="description" content="Portfolio of Lorenzo Brun Di Dia, character and groom artist studying at ARTFX Montpellier: 3D characters, creatures, hair and fur.">
+  <meta name="robots" content="noindex">
   <meta name="tdm-reservation" content="1">
   <meta name="theme-color" content="#000000">
-  <meta property="og:title" content="404 — Lorenzo Brun Di Dia">
-  <meta property="og:description" content="Lorenzo Brun Di Dia. Character &amp; Groom Artist, third-year student at ARTFX Montpellier. Characters, creatures and fur.">
+  <meta property="og:site_name" content="Lorenzo Brun Di Dia">
+  <meta property="og:title" content="404, Lorenzo Brun Di Dia">
+  <meta property="og:description" content="Portfolio of Lorenzo Brun Di Dia, character and groom artist studying at ARTFX Montpellier: 3D characters, creatures, hair and fur.">
   <meta property="og:type" content="website">
+  <meta property="og:locale" content="en_US">
   <meta property="og:image" content="https://lorenzobrundidia.com/assets/images/partage.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="css/style.css?v=20261229-4">
-  <script src="data/site.js?v=20261229-4" defer></script>
-  <script src="data/projects.js?v=20261229-4" defer></script>
-  <script src="js/lightbox.js?v=20261229-4" defer></script>
-  <script src="js/app.js?v=20261229-4" defer></script>
+  <link rel="stylesheet" href="css/style.css?v=109433af">
+  <script src="data/site.js?v=109433af" defer></script>
+  <script src="data/projects.js?v=109433af" defer></script>
+  <script src="js/lightbox.js?v=109433af" defer></script>
+  <script src="js/app.js?v=109433af" defer onerror="document.documentElement.classList.remove('js')"></script>
 </head>
 <body data-page="404">
   <a class="skip-link" href="#main">Skip to content</a>
-  <header class="site-header" id="site-header"></header>
-  <main id="main" tabindex="-1"><div id="page"></div></main>
-  <footer class="site-footer" id="site-footer"></footer>
-  <noscript><p class="container" style="padding:4rem 0">Please enable JavaScript to view this portfolio. Contact: brundidialorenzo@gmail.com</p></noscript>
+  <header class="site-header" id="site-header">
+      <div class="container site-header__inner">
+        <a class="brand" href="index.html">Lorenzo Brun Di Dia</a>
+        <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+        <nav class="nav" id="site-nav" aria-label="Menu">
+          <ul class="nav__list">
+            <li><a class="nav__link" href="work.html">Work</a></li><li><a class="nav__link" href="about.html">About</a></li><li><a class="nav__link" href="contact.html">Contact</a></li>
+          </ul>
+          <div class="lang" role="group" aria-label="Language"><a href="index.html" data-lang="en" lang="en" hreflang="en" aria-current="true">EN</a><a href="fr/index.html" data-lang="fr" lang="fr" hreflang="fr">FR</a></div>
+        </nav>
+      </div></header>
+  <main id="main" tabindex="-1"><div id="page"><section class="container notice"><h1 class="title title--xl">404</h1><p>This page wandered off.</p><a class="btn" href="index.html">Back home</a></section></div></main>
+  <footer class="site-footer" id="site-footer">
+      <div class="container">
+        <div class="site-footer__mail">
+          <p>Available for internships during school holidays.</p>
+          <a class="mail" href="mailto:brundidialorenzo@gmail.com">brundidialorenzo@gmail.com</a>
+        </div>
+        <ul class="socials"><li><a href="https://www.artstation.com/lorenzo_brun" target="_blank" rel="noopener">ArtStation<span class="visually-hidden"> (new tab)</span></a></li><li><a href="https://www.linkedin.com/in/lorenzobrun/" target="_blank" rel="noopener">LinkedIn<span class="visually-hidden"> (new tab)</span></a></li><li><a href="https://www.instagram.com/lorenzo__bdd/" target="_blank" rel="noopener">Instagram<span class="visually-hidden"> (new tab)</span></a></li></ul>
+        <div class="site-footer__bottom">
+          <span>© <span id="year">2026</span> Lorenzo Brun Di Dia</span>
+          <nav class="site-footer__legal" aria-label="Legal">
+            <a class="link" href="legal.html">Legal notice &amp; privacy</a>
+            <a class="link" href="terms.html">Terms of use</a>
+          </nav>
+          <a class="link" href="index.html#main">Back to top</a>
+        </div>
+      </div></footer>
 </body>
 </html>

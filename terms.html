@@ -1,37 +1,99 @@
 <!doctype html>
-<!-- ============================================================
-     terms.html — ne modifie pas ce fichier.
-     Le contenu de la page est construit automatiquement à partir de
-     data/site.js et data/projects.js (voir GUIDE.md).
-     ============================================================ -->
+<!-- Page écrite par construire.js : ne la modifie pas à la main, change data/ puis relance « Mettre a jour le site.bat ». -->
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Terms of use — Lorenzo Brun Di Dia</title>
-  <meta name="description" content="Lorenzo Brun Di Dia. Character &amp; Groom Artist, third-year student at ARTFX Montpellier. Characters, creatures and fur.">
+  <script>var l;try{l=localStorage.getItem("lang")}catch(e){}if(l?l==="fr":/^fr/i.test(navigator.language))location.replace("fr/terms.html"+location.hash);document.documentElement.classList.add("js")</script>
+  <title>Terms of use, Lorenzo Brun Di Dia</title>
+  <meta name="description" content="Terms of use of Lorenzo Brun Di Dia's portfolio.">
+  <link rel="canonical" href="https://lorenzobrundidia.com/terms.html">
+  <link rel="alternate" hreflang="en" href="https://lorenzobrundidia.com/terms.html">
+  <link rel="alternate" hreflang="fr" href="https://lorenzobrundidia.com/fr/terms.html">
+  <link rel="alternate" hreflang="x-default" href="https://lorenzobrundidia.com/terms.html">
+  <meta property="og:url" content="https://lorenzobrundidia.com/terms.html">
   <meta name="tdm-reservation" content="1">
   <meta name="theme-color" content="#000000">
-  <meta property="og:title" content="Terms of use — Lorenzo Brun Di Dia">
-  <meta property="og:description" content="Lorenzo Brun Di Dia. Character &amp; Groom Artist, third-year student at ARTFX Montpellier. Characters, creatures and fur.">
+  <meta property="og:site_name" content="Lorenzo Brun Di Dia">
+  <meta property="og:title" content="Terms of use, Lorenzo Brun Di Dia">
+  <meta property="og:description" content="Terms of use of Lorenzo Brun Di Dia's portfolio.">
   <meta property="og:type" content="website">
+  <meta property="og:locale" content="en_US">
   <meta property="og:image" content="https://lorenzobrundidia.com/assets/images/partage.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="canonical" href="https://lorenzobrundidia.com/terms.html">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="css/style.css?v=20261229-4">
-  <script src="data/site.js?v=20261229-4" defer></script>
-  <script src="data/projects.js?v=20261229-4" defer></script>
-  <script src="data/legal.js?v=20261229-4" defer></script>
-  <script src="js/app.js?v=20261229-4" defer></script>
+  <link rel="stylesheet" href="css/style.css?v=109433af">
+  <script src="data/site.js?v=109433af" defer></script>
+  <script src="data/projects.js?v=109433af" defer></script>
+  <script src="data/legal.js?v=109433af" defer></script>
+  <script src="js/lightbox.js?v=109433af" defer></script>
+  <script src="js/app.js?v=109433af" defer onerror="document.documentElement.classList.remove('js')"></script>
 </head>
 <body data-page="terms">
-  <a class="skip-link" href="#main">Skip to content</a>
-  <header class="site-header" id="site-header"></header>
-  <main id="main" tabindex="-1"><div id="page"></div></main>
-  <footer class="site-footer" id="site-footer"></footer>
-  <noscript><p class="container" style="padding:4rem 0">Please enable JavaScript to view this portfolio. Contact: brundidialorenzo@gmail.com</p></noscript>
+  <a class="skip-link" href="terms.html#main">Skip to content</a>
+  <header class="site-header" id="site-header">
+      <div class="container site-header__inner">
+        <a class="brand" href="index.html">Lorenzo Brun Di Dia</a>
+        <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+        <nav class="nav" id="site-nav" aria-label="Menu">
+          <ul class="nav__list">
+            <li><a class="nav__link" href="work.html">Work</a></li><li><a class="nav__link" href="about.html">About</a></li><li><a class="nav__link" href="contact.html">Contact</a></li>
+          </ul>
+          <div class="lang" role="group" aria-label="Language"><a href="terms.html" data-lang="en" lang="en" hreflang="en" aria-current="true">EN</a><a href="fr/terms.html" data-lang="fr" lang="fr" hreflang="fr">FR</a></div>
+        </nav>
+      </div></header>
+  <main id="main" tabindex="-1"><div id="page">
+      <section class="page-head container">
+        <h1 class="title">Terms of use</h1>
+        <p style="margin-top:1rem">Last updated : November 1, 2026</p>
+      </section>
+      <section class="container legal">
+          <div class="legal__section">
+            <h2 class="legal__title">Purpose</h2>
+            <div class="prose"><p>These terms govern the use of lorenzobrundidia.com, the personal portfolio of Lorenzo Brun Di Dia showcasing his 3D work. By browsing the site, you accept these terms.</p></div>
+          </div>
+          <div class="legal__section">
+            <h2 class="legal__title">Access</h2>
+            <div class="prose"><p>The site is free to access and requires no registration. The publisher may modify, update or suspend access to it at any time, including for maintenance, without notice and without any guarantee of availability.</p></div>
+          </div>
+          <div class="legal__section">
+            <h2 class="legal__title">Permitted use</h2>
+            <div class="prose"><p>You may view the content for your personal use and share links to the site&#39;s pages.</p><p>Unless you have prior written permission, you may not download, copy, reproduce, modify, republish or commercially exploit the renders, images, videos and texts on this site, nor use them to build datasets or train artificial intelligence systems.</p><p>For any usage request: <a href="mailto:brundidialorenzo@gmail.com">brundidialorenzo@gmail.com</a></p></div>
+          </div>
+          <div class="legal__section">
+            <h2 class="legal__title">Links</h2>
+            <div class="prose"><p>You may link to this site, provided you do not present its content as your own or display it within another site (frame or iframe). Outbound links to third-party sites are provided for information only: the publisher is not responsible for their content.</p></div>
+          </div>
+          <div class="legal__section">
+            <h2 class="legal__title">Liability</h2>
+            <div class="prose"><p>Content is provided for presentation purposes. The publisher strives to keep it accurate and up to date but cannot be held liable for errors, unavailability of the site or any indirect damage resulting from its use.</p></div>
+          </div>
+          <div class="legal__section">
+            <h2 class="legal__title">Reporting content</h2>
+            <div class="prose"><p>If you believe any content infringes your rights, write to <a href="mailto:brundidialorenzo@gmail.com">brundidialorenzo@gmail.com</a> stating the page concerned and the reason: it will be reviewed and, if necessary, promptly removed.</p></div>
+          </div>
+          <div class="legal__section">
+            <h2 class="legal__title">Changes &amp; applicable law</h2>
+            <div class="prose"><p>These terms may be changed at any time; the version in force is the one published on this page. They are governed by French law. In the event of a dispute, and failing an amicable solution, the competent French courts shall have jurisdiction. In case of discrepancy between versions, the French version prevails.</p></div>
+          </div>
+      </section></div></main>
+  <footer class="site-footer" id="site-footer">
+      <div class="container">
+        <div class="site-footer__mail">
+          <p>Available for internships during school holidays.</p>
+          <a class="mail" href="mailto:brundidialorenzo@gmail.com">brundidialorenzo@gmail.com</a>
+        </div>
+        <ul class="socials"><li><a href="https://www.artstation.com/lorenzo_brun" target="_blank" rel="noopener">ArtStation<span class="visually-hidden"> (new tab)</span></a></li><li><a href="https://www.linkedin.com/in/lorenzobrun/" target="_blank" rel="noopener">LinkedIn<span class="visually-hidden"> (new tab)</span></a></li><li><a href="https://www.instagram.com/lorenzo__bdd/" target="_blank" rel="noopener">Instagram<span class="visually-hidden"> (new tab)</span></a></li></ul>
+        <div class="site-footer__bottom">
+          <span>© <span id="year">2026</span> Lorenzo Brun Di Dia</span>
+          <nav class="site-footer__legal" aria-label="Legal">
+            <a class="link" href="legal.html">Legal notice &amp; privacy</a>
+            <a class="link" href="terms.html">Terms of use</a>
+          </nav>
+          <a class="link" href="terms.html#main">Back to top</a>
+        </div>
+      </div></footer>
 </body>
 </html>

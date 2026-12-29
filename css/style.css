@@ -69,9 +69,9 @@ main:focus { outline: none; box-shadow: none; }
 .nav__link { display: block; padding: .5rem 0; }
 .nav__link:hover, .nav__link[aria-current="page"] { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .4em; }
 .lang { display: flex; }
-.lang button { padding: .5rem .45rem; min-width: 2.4rem; color: var(--muted); }
-.lang button[aria-pressed="true"] { color: var(--text); font-weight: 700; }
-.lang button:hover { color: var(--text); }
+.lang a { text-align: center; padding: .5rem .45rem; min-width: 2.4rem; color: var(--muted); }
+.lang a[aria-current] { color: var(--text); font-weight: 700; }
+.lang a:hover { color: var(--text); }
 .menu-btn { display: none; font-weight: 700; padding: .7rem 0 .7rem 1rem; }
 
 /* Accueil : l'en-tête est posé sur la vidéo tant qu'on est en haut */

@@ -35,10 +35,13 @@
      Langue
      ------------------------------------------------------------------ */
   const LANGS = ["en", "fr"];
-  // "auto" : français si le navigateur du visiteur est en français, anglais sinon
-  let lang = LANGS.includes(SITE.defaultLang) ? SITE.defaultLang : /^fr/i.test(navigator.language || "") ? "fr" : "en";
-  if (SITE.showLangSwitch) {
-    try { const saved = localStorage.getItem("lang"); if (LANGS.includes(saved)) lang = saved; } catch (e) { /* stockage indisponible */ }
+  // Chaque page existe en anglais (work.html) et en français (fr/work.html) : la langue est celle de la page.
+  // Seule la page 404, unique, suit la langue du visiteur.
+  const PRERENDERED = $("page").childElementCount > 0;
+  let lang = root.lang === "fr" ? "fr" : "en";
+  if (page === "404" && PRERENDERED) {
+    let saved; try { saved = localStorage.getItem("lang"); } catch (e) { /* stockage indisponible */ }
+    if (saved ? saved === "fr" : /^fr/i.test(navigator.language || "")) lang = "fr";
   }
 
   /* ------------------------------------------------------------------
@@ -51,7 +54,13 @@
   const list = (v) => (v == null || v === "" ? [] : Array.isArray(v) ? v : [v]);
   const paragraphs = (s) => esc(s).split(/\n\s*\n/).map((p) => `<p>${p.replace(/\n/g, "<br>")}</p>`).join("");
   const cats = (p) => list(p.category);
-  const projectUrl = (p) => `project.html?p=${encodeURIComponent(p.slug)}`;
+  // Adresses : toutes partent de la racine du site (voir <base> dans chaque page)
+  const to = (file, l = lang) => (l === "fr" ? "fr/" : "") + file;
+  const projectUrl = (p, l) => to(`projects/${p.slug}.html`, l);
+  const currentProject = () => PROJECTS.find((x) => x.slug === document.body.dataset.slug);
+  const FILES = { home: "index.html", work: "work.html", about: "about.html", contact: "contact.html", legal: "legal.html", terms: "terms.html" };
+  const here = (l) => (page === "project" && currentProject() ? projectUrl(currentProject(), l) : to(FILES[page] || "index.html", l));
+  const setTitle = (key, fallback) => { document.title = t(SITE.seo?.[key]?.title) || `${fallback}, ${SITE.name}`; };
 
   // "cover.webp" → assets/images/projects/<slug>/cover.webp ; chemins complets et liens laissés tels quels
   function resolve(src, project) {
@@ -82,7 +91,7 @@
     const { w, h } = parseSize(size);
     return `<img src="${esc(src)}" alt="${esc(alt)}" width="${w}" height="${h}" ` +
       (eager ? 'fetchpriority="high" ' : 'loading="lazy" ') +
-      `decoding="async" data-size="${w}x${h}" data-label="${esc(label)}" onerror="Portfolio.imgFail(this)">`;
+      `decoding="async" data-size="${w}x${h}" data-label="${esc(label)}" onerror="window.Portfolio&&Portfolio.imgFail(this)">`;
   }
 
   // Appelé quand une image / vidéo est introuvable : on la remplace par un placeholder
@@ -116,7 +125,7 @@
   function langSwitch() {
     if (!SITE.showLangSwitch) return "";
     return `<div class="lang" role="group" aria-label="${esc(ui("lang_label"))}">` +
-      LANGS.map((l) => `<button type="button" data-lang="${l}" lang="${l}" aria-pressed="${l === lang}">${l.toUpperCase()}</button>`).join("") +
+      LANGS.map((l) => `<a href="${here(l)}" data-lang="${l}" lang="${l}" hreflang="${l}"${l === lang ? ' aria-current="true"' : ""}>${l.toUpperCase()}</a>`).join("") +
       `</div>`;
   }
 
@@ -125,11 +134,11 @@
     const links = [["work", "work.html", "nav_work"], ["about", "about.html", "nav_about"], ["contact", "contact.html", "nav_contact"]];
     $("site-header").innerHTML = `
       <div class="container site-header__inner">
-        <a class="brand" href="index.html">${esc(SITE.name)}</a>
+        <a class="brand" href="${to("index.html")}">${esc(SITE.name)}</a>
         <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav">${esc(ui("menu"))}</button>
         <nav class="nav" id="site-nav" aria-label="${esc(ui("menu"))}">
           <ul class="nav__list">
-            ${links.map(([key, href, label]) => `<li><a class="nav__link" href="${href}"${key === current ? ' aria-current="page"' : ""}>${esc(ui(label))}</a></li>`).join("")}
+            ${links.map(([key, href, label]) => `<li><a class="nav__link" href="${to(href)}"${key === current ? ' aria-current="page"' : ""}>${esc(ui(label))}</a></li>`).join("")}
           </ul>
           ${langSwitch()}
         </nav>
@@ -152,12 +161,12 @@
         </div>
         ${socials("socials")}`}
         <div class="site-footer__bottom">
-          <span>© ${new Date().getFullYear()} ${esc(SITE.name)}</span>
+          <span>© <span id="year">${new Date().getFullYear()}</span> ${esc(SITE.name)}</span>
           <nav class="site-footer__legal" aria-label="${esc(ui("legal_nav"))}">
-            <a class="link" href="legal.html">${esc(ui("legal_link"))}</a>
-            <a class="link" href="terms.html">${esc(ui("terms_link"))}</a>
+            <a class="link" href="${to("legal.html")}">${esc(ui("legal_link"))}</a>
+            <a class="link" href="${to("terms.html")}">${esc(ui("terms_link"))}</a>
           </nav>
-          <a class="link" href="#main">${esc(ui("back_top"))}</a>
+          <a class="link" href="${here()}#main">${esc(ui("back_top"))}</a>
         </div>
       </div>`;
   }
@@ -192,7 +201,7 @@
      ACCUEIL
      ------------------------------------------------------------------ */
   function renderHome() {
-    document.title = `${SITE.name}, ${t(SITE.role)}`;
+    setTitle("home", t(SITE.role));
     const [first, ...last] = SITE.name.split(/\s+/);
     const hero = SITE.hero || {};
     const reel = SITE.showreel || {};
@@ -245,7 +254,7 @@
 
   // <model-viewer> et son décodeur Draco sont hébergés sur le site (js/vendor) : aucun appel à un serveur tiers (RGPD)
   const MODEL_VIEWER_URL = "js/vendor/model-viewer.min.js";
-  const localUrl = (p) => new URL(p, location.href).href;
+  const localUrl = (p) => new URL(p, document.baseURI).href;
   let modelViewerReady;
 
   function mountModel(frame, src, alt, poster) {
@@ -302,7 +311,7 @@
      PROJETS (la liste complète)
      ------------------------------------------------------------------ */
   function renderWork() {
-    document.title = `${ui("work_title")}, ${SITE.name}`;
+    setTitle("work", ui("work_title"));
     const extra = PROJECTS.filter((p) => p.listed === false);
     const all = [...LISTED, ...extra];
     return `
@@ -332,7 +341,7 @@
     const embed = embedUrl(v.url);
     const inner = embed
       ? consentEmbed(embed, cap || t(p.title))
-      : `<video controls playsinline ${v.loop ? "loop " : ""}preload="${v.poster ? "none" : "metadata"}" src="${esc(resolve(v.url, p))}"${v.poster ? ` poster="${esc(resolve(v.poster, p))}"` : ""} aria-label="${esc(cap || t(p.title))}" data-size="1920x1080" data-label="${esc(ui("placeholder_video"))}" onerror="Portfolio.imgFail(this)"></video>`;
+      : `<video controls playsinline ${v.loop ? "loop " : ""}preload="${v.poster ? "none" : "metadata"}" src="${esc(resolve(v.url, p))}"${v.poster ? ` poster="${esc(resolve(v.poster, p))}"` : ""} aria-label="${esc(cap || t(p.title))}" data-size="1920x1080" data-label="${esc(ui("placeholder_video"))}" onerror="window.Portfolio&&Portfolio.imgFail(this)"></video>`;
     return `<figure class="reveal"><div class="video">${inner}</div>${cap ? `<figcaption>${esc(cap)}</figcaption>` : ""}</figure>`;
   }
 
@@ -377,14 +386,13 @@
   const notes = (items) => list(items).map((n) => `<div class="reveal"><h3>${esc(t(n.title))}</h3><p>${esc(t(n.text))}</p></div>`).join("");
 
   function renderProject() {
-    const slug = new URLSearchParams(location.search).get("p");
-    const p = PROJECTS.find((x) => x.slug === slug);
+    const p = currentProject();
     if (!p) {
       document.title = `${ui("not_found")} ${SITE.name}`;
-      return `<section class="container notice"><h1 class="title title--xl">404</h1><p>${esc(ui("not_found"))}</p><a class="btn" href="work.html">${esc(ui("back_to_work"))}</a></section>`;
+      return `<section class="container notice"><h1 class="title title--xl">404</h1><p>${esc(ui("not_found"))}</p><a class="btn" href="${to("work.html")}">${esc(ui("back_to_work"))}</a></section>`;
     }
     const title = t(p.title);
-    document.title = `${title}, ${SITE.name}`;
+    document.title = `${t(p.seo?.title) || title}, ${SITE.name}`;
 
     const gallery = list(p.gallery).map(normImg);
     const videos = list(p.videos).map((v) => (typeof v === "string" ? { url: v } : v)).filter((v) => v && v.url);
@@ -401,7 +409,7 @@
 
     return `
       <article>
-        <div class="cover">${img(resolve(p.cover, p), { size: "1920x1080", alt: title, eager: true })}</div>
+        <div class="cover">${img(resolve(p.cover, p), { size: "1920x1080", alt: t(p.coverAlt) || title, eager: true })}</div>
         <header class="container project-head">
           <h1 class="title title--xl">${esc(title)}</h1>
           <div class="project-intro">
@@ -437,7 +445,7 @@
      À PROPOS
      ------------------------------------------------------------------ */
   function renderAbout() {
-    document.title = `${ui("about_title")}, ${SITE.name}`;
+    setTitle("about", ui("about_title"));
     const a = SITE.about || {};
     const [lead = "", ...rest] = t(a.bio).split(/\n\s*\n/);
     const ul = (items) => `<ul>${list(items).map((s) => `<li>${esc(s)}</li>`).join("")}</ul>`;
@@ -465,7 +473,7 @@
      CONTACT
      ------------------------------------------------------------------ */
   function renderContact() {
-    document.title = `${ui("nav_contact")}, ${SITE.name}`;
+    setTitle("contact", ui("nav_contact"));
     const c = SITE.contact || {};
     const form = c.formspreeId ? `
         <div style="margin-top:3rem"><h2>${esc(ui("form_title"))}</h2>
@@ -474,7 +482,7 @@
           <div class="field"><label for="f-email">${esc(ui("form_email"))}</label><input id="f-email" name="email" type="email" autocomplete="email" required></div>
           <div class="field"><label for="f-msg">${esc(ui("form_message"))}</label><textarea id="f-msg" name="message" required></textarea></div>
           <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" class="visually-hidden" aria-hidden="true">
-          <p>${esc(ui("form_privacy"))} <a class="link" href="legal.html">${esc(ui("legal_link"))}</a></p>
+          <p>${esc(ui("form_privacy"))} <a class="link" href="${to("legal.html")}">${esc(ui("legal_link"))}</a></p>
           <div><button class="btn" type="submit">${esc(ui("form_send"))}</button><p class="form__status" role="status"></p></div>
         </form></div>` : "";
     return `
@@ -520,7 +528,7 @@
 
   function renderNotFound() {
     document.title = `404, ${SITE.name}`;
-    return `<section class="container notice"><h1 class="title title--xl">404</h1><p>${esc(ui("page_404"))}</p><a class="btn" href="index.html">${esc(ui("home"))}</a></section>`;
+    return `<section class="container notice"><h1 class="title title--xl">404</h1><p>${esc(ui("page_404"))}</p><a class="btn" href="${to("index.html")}">${esc(ui("home"))}</a></section>`;
   }
 
   /* ------------------------------------------------------------------
@@ -545,17 +553,20 @@
   const renderers = { home: renderHome, work: renderWork, project: renderProject, about: renderAbout, contact: renderContact, legal: renderLegal, terms: renderLegal };
 
   function renderAll() {
-    root.lang = lang;
-    document.body.classList.remove("menu-open");
-    renderHeader();
-    $("page").innerHTML = (renderers[page] || renderNotFound)();
-    renderFooter();
-    const skip = document.querySelector(".skip-link");
-    if (skip) skip.textContent = ui("skip");
+    // Page déjà écrite par construire.js : on garde son contenu, on ajoute seulement l'interactivité
+    if (!PRERENDERED || root.lang !== lang) {
+      root.lang = lang;
+      renderHeader();
+      $("page").innerHTML = (renderers[page] || renderNotFound)();
+      renderFooter();
+    }
+    if ($("year")) $("year").textContent = new Date().getFullYear();
+    // images introuvables avant l'arrivée de ce script
+    $$("#page img").forEach((im) => { if (im.dataset.size && im.complete && im.currentSrc && !im.naturalWidth) imgFail(im); });
     if (page === "home") { mountHero(); mountShowreel(); }
     const modelFrame = $("model-frame");
     if (modelFrame) {
-      const p = PROJECTS.find((x) => x.slug === new URLSearchParams(location.search).get("p"));
+      const p = currentProject();
       mountModel(modelFrame, resolve(p.model, p), t(p.title), resolve(p.cover, p));
     }
     $("site-footer").classList.toggle("is-flush", !!document.querySelector(".next"));
@@ -579,13 +590,11 @@
     const target = e.target;
     if (target.closest(".menu-btn")) return toggleMenu();
 
-    const langBtn = target.closest("[data-lang]");
-    if (langBtn && langBtn.dataset.lang !== lang) {
-      lang = langBtn.dataset.lang;
-      try { localStorage.setItem("lang", lang); } catch (err) { /* ignore */ }
-      renderAll();
-      document.querySelector(`[data-lang="${lang}"]`)?.focus();
-      return;
+    // « Aller au contenu » et « Haut de page » : sans recharger la page
+    if (target.closest('a[href$="#main"]')) {
+      e.preventDefault();
+      scrollTo(0, 0);
+      return $("main").focus({ preventScroll: true });
     }
 
     const pass = target.closest("[data-pass]");
@@ -625,6 +634,12 @@
       }).catch(() => {});
     }
   });
+
+  // Choix de la langue : retenu, y compris si le lien est ouvert dans un nouvel onglet
+  ["click", "auxclick"].forEach((type) => document.addEventListener(type, (e) => {
+    const link = e.target.closest("[data-lang]");
+    if (link) try { localStorage.setItem("lang", link.dataset.lang); } catch (err) { /* ignore */ }
+  }));
 
   // Slider avant / après
   document.addEventListener("input", (e) => {

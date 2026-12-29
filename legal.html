@@ -1,37 +1,87 @@
 <!doctype html>
-<!-- ============================================================
-     legal.html — ne modifie pas ce fichier.
-     Le contenu de la page est construit automatiquement à partir de
-     data/site.js et data/projects.js (voir GUIDE.md).
-     ============================================================ -->
+<!-- Page écrite par construire.js : ne la modifie pas à la main, change data/ puis relance « Mettre a jour le site.bat ». -->
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Legal notice — Lorenzo Brun Di Dia</title>
-  <meta name="description" content="Lorenzo Brun Di Dia. Character &amp; Groom Artist, third-year student at ARTFX Montpellier. Characters, creatures and fur.">
+  <script>var l;try{l=localStorage.getItem("lang")}catch(e){}if(l?l==="fr":/^fr/i.test(navigator.language))location.replace("fr/legal.html"+location.hash);document.documentElement.classList.add("js")</script>
+  <title>Legal notice &amp; privacy, Lorenzo Brun Di Dia</title>
+  <meta name="description" content="Legal notice and privacy policy of Lorenzo Brun Di Dia's portfolio.">
+  <link rel="canonical" href="https://lorenzobrundidia.com/legal.html">
+  <link rel="alternate" hreflang="en" href="https://lorenzobrundidia.com/legal.html">
+  <link rel="alternate" hreflang="fr" href="https://lorenzobrundidia.com/fr/legal.html">
+  <link rel="alternate" hreflang="x-default" href="https://lorenzobrundidia.com/legal.html">
+  <meta property="og:url" content="https://lorenzobrundidia.com/legal.html">
   <meta name="tdm-reservation" content="1">
   <meta name="theme-color" content="#000000">
-  <meta property="og:title" content="Legal notice — Lorenzo Brun Di Dia">
-  <meta property="og:description" content="Lorenzo Brun Di Dia. Character &amp; Groom Artist, third-year student at ARTFX Montpellier. Characters, creatures and fur.">
+  <meta property="og:site_name" content="Lorenzo Brun Di Dia">
+  <meta property="og:title" content="Legal notice &amp; privacy, Lorenzo Brun Di Dia">
+  <meta property="og:description" content="Legal notice and privacy policy of Lorenzo Brun Di Dia's portfolio.">
   <meta property="og:type" content="website">
+  <meta property="og:locale" content="en_US">
   <meta property="og:image" content="https://lorenzobrundidia.com/assets/images/partage.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="canonical" href="https://lorenzobrundidia.com/legal.html">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="css/style.css?v=20261229-4">
-  <script src="data/site.js?v=20261229-4" defer></script>
-  <script src="data/projects.js?v=20261229-4" defer></script>
-  <script src="data/legal.js?v=20261229-4" defer></script>
-  <script src="js/app.js?v=20261229-4" defer></script>
+  <link rel="stylesheet" href="css/style.css?v=109433af">
+  <script src="data/site.js?v=109433af" defer></script>
+  <script src="data/projects.js?v=109433af" defer></script>
+  <script src="data/legal.js?v=109433af" defer></script>
+  <script src="js/lightbox.js?v=109433af" defer></script>
+  <script src="js/app.js?v=109433af" defer onerror="document.documentElement.classList.remove('js')"></script>
 </head>
 <body data-page="legal">
-  <a class="skip-link" href="#main">Skip to content</a>
-  <header class="site-header" id="site-header"></header>
-  <main id="main" tabindex="-1"><div id="page"></div></main>
-  <footer class="site-footer" id="site-footer"></footer>
-  <noscript><p class="container" style="padding:4rem 0">Please enable JavaScript to view this portfolio. Contact: brundidialorenzo@gmail.com</p></noscript>
+  <a class="skip-link" href="legal.html#main">Skip to content</a>
+  <header class="site-header" id="site-header">
+      <div class="container site-header__inner">
+        <a class="brand" href="index.html">Lorenzo Brun Di Dia</a>
+        <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+        <nav class="nav" id="site-nav" aria-label="Menu">
+          <ul class="nav__list">
+            <li><a class="nav__link" href="work.html">Work</a></li><li><a class="nav__link" href="about.html">About</a></li><li><a class="nav__link" href="contact.html">Contact</a></li>
+          </ul>
+          <div class="lang" role="group" aria-label="Language"><a href="legal.html" data-lang="en" lang="en" hreflang="en" aria-current="true">EN</a><a href="fr/legal.html" data-lang="fr" lang="fr" hreflang="fr">FR</a></div>
+        </nav>
+      </div></header>
+  <main id="main" tabindex="-1"><div id="page">
+      <section class="page-head container">
+        <h1 class="title">Legal notice &amp; privacy</h1>
+        <p style="margin-top:1rem">Last updated : November 1, 2026</p>
+      </section>
+      <section class="container legal">
+          <div class="legal__section">
+            <h2 class="legal__title">Publisher</h2>
+            <div class="prose"><p>lorenzobrundidia.com is a personal, non-commercial portfolio published by Lorenzo Brun Di Dia, private individual.</p><p>Contact: <a href="mailto:brundidialorenzo@gmail.com">brundidialorenzo@gmail.com</a></p><p>Publication director: Lorenzo Brun Di Dia.</p><p>In accordance with French law no. 2004-575 of 21 June 2004 (LCEN), the publisher, a private individual acting in a non-professional capacity, does not publish a personal postal address. His identification details are known to the hosting provider.</p></div>
+          </div>
+          <div class="legal__section">
+            <h2 class="legal__title">Hosting &amp; domain</h2>
+            <div class="prose"><p>Hosting: GitHub Pages — GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, United States — <a href="https://github.com" target="_blank" rel="noopener">github.com</a></p><p>Domain name: Cloudflare, Inc., 101 Townsend Street, San Francisco, CA 94107, United States — <a href="https://www.cloudflare.com" target="_blank" rel="noopener">cloudflare.com</a></p></div>
+          </div>
+          <div class="legal__section">
+            <h2 class="legal__title">Intellectual property</h2>
+            <div class="prose"><p>All content on this site (renders, images, videos, models, texts and layout) is the property of Lorenzo Brun Di Dia unless stated otherwise. Any reproduction, display, modification or use, in whole or in part, without prior written permission is prohibited (French Intellectual Property Code, articles L.122-4 et seq.).</p><p>Text and data mining: in accordance with article L.122-5-3 of the French Intellectual Property Code (article 4 of Directive (EU) 2019/790), the author reserves all rights and opts out of any text and data mining of this site&#39;s content, including for training artificial intelligence systems.</p><p>Neytiri is a character from the Avatar franchise, owned by its rights holders (20th Century Studios / Lightstorm Entertainment). The project shown is a personal, non-commercial study with no affiliation with these companies.</p><p>The names and logos of the software mentioned (ZBrush, Maya, Arnold, Blender, Nuke, Substance 3D Painter, DaVinci Resolve, Yeti, Houdini) are trademarks of their respective owners, used only to indicate the tools employed.</p><p>Fonts: Anton, Bricolage Grotesque and Geist Mono, under the SIL Open Font License 1.1.</p></div>
+          </div>
+          <div class="legal__section">
+            <h2 class="legal__title">Personal data</h2>
+            <div class="prose"><p>Data controller: Lorenzo Brun Di Dia — <a href="mailto:brundidialorenzo@gmail.com">brundidialorenzo@gmail.com</a></p><p>This site offers no account, form or newsletter. It uses no analytics, no advertising and no cookies. Fonts, videos and display tools are hosted on the site itself: no data is sent to third-party services when you visit.</p><p>If a video hosted on YouTube or Vimeo is offered, it is only loaded after you click &quot;Play video&quot;: the platform may then collect data under its own privacy policy. Without that click, no connection to it is made.</p><p>Your language choice (EN / FR) is stored in your browser (local storage) only so you don&#39;t have to choose again. It is never transmitted and you can clear it at any time in your browser settings. As this storage is strictly necessary for a feature you request, it does not require consent.</p><p>Like any hosting provider, GitHub logs technical connection data (including IP addresses) to ensure the security and operation of the service. This data may be processed in the United States; GitHub participates in the EU–U.S. Data Privacy Framework. See its privacy statement: <a href="https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener">docs.github.com/site-policy/privacy-policies/github-general-privacy-statement</a></p><p>If you email me, your address and message are used only to reply to you. They are not shared or used for any other purpose, and are kept no longer than our exchange requires.</p><p>Under the GDPR (articles 15 to 21) and the French Data Protection Act, you have the right to access, rectify, erase, restrict and object to the processing of your data. To exercise these rights: <a href="mailto:brundidialorenzo@gmail.com">brundidialorenzo@gmail.com</a>. You may also lodge a complaint with the CNIL: <a href="https://www.cnil.fr" target="_blank" rel="noopener">cnil.fr</a></p><p>Links to ArtStation, LinkedIn and Instagram lead to third-party sites governed by their own privacy policies.</p></div>
+          </div>
+      </section></div></main>
+  <footer class="site-footer" id="site-footer">
+      <div class="container">
+        <div class="site-footer__mail">
+          <p>Available for internships during school holidays.</p>
+          <a class="mail" href="mailto:brundidialorenzo@gmail.com">brundidialorenzo@gmail.com</a>
+        </div>
+        <ul class="socials"><li><a href="https://www.artstation.com/lorenzo_brun" target="_blank" rel="noopener">ArtStation<span class="visually-hidden"> (new tab)</span></a></li><li><a href="https://www.linkedin.com/in/lorenzobrun/" target="_blank" rel="noopener">LinkedIn<span class="visually-hidden"> (new tab)</span></a></li><li><a href="https://www.instagram.com/lorenzo__bdd/" target="_blank" rel="noopener">Instagram<span class="visually-hidden"> (new tab)</span></a></li></ul>
+        <div class="site-footer__bottom">
+          <span>© <span id="year">2026</span> Lorenzo Brun Di Dia</span>
+          <nav class="site-footer__legal" aria-label="Legal">
+            <a class="link" href="legal.html">Legal notice &amp; privacy</a>
+            <a class="link" href="terms.html">Terms of use</a>
+          </nav>
+          <a class="link" href="legal.html#main">Back to top</a>
+        </div>
+      </div></footer>
 </body>
 </html>

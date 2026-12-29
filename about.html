@@ -1,37 +1,81 @@
 <!doctype html>
-<!-- ============================================================
-     about.html — ne modifie pas ce fichier.
-     Le contenu de la page est construit automatiquement à partir de
-     data/site.js et data/projects.js (voir GUIDE.md).
-     ============================================================ -->
+<!-- Page écrite par construire.js : ne la modifie pas à la main, change data/ puis relance « Mettre a jour le site.bat ». -->
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>About — Lorenzo Brun Di Dia</title>
-  <meta name="description" content="Lorenzo Brun Di Dia. Character &amp; Groom Artist, third-year student at ARTFX Montpellier. Characters, creatures and fur.">
+  <script>var l;try{l=localStorage.getItem("lang")}catch(e){}if(l?l==="fr":/^fr/i.test(navigator.language))location.replace("fr/about.html"+location.hash);document.documentElement.classList.add("js")</script>
+  <title>About Lorenzo Brun Di Dia, character artist at ARTFX</title>
+  <meta name="description" content="Lorenzo Brun Di Dia is a third-year Character Design student at ARTFX Montpellier. Background, skills and software: ZBrush, Maya, Houdini, Yeti.">
+  <link rel="canonical" href="https://lorenzobrundidia.com/about.html">
+  <link rel="alternate" hreflang="en" href="https://lorenzobrundidia.com/about.html">
+  <link rel="alternate" hreflang="fr" href="https://lorenzobrundidia.com/fr/about.html">
+  <link rel="alternate" hreflang="x-default" href="https://lorenzobrundidia.com/about.html">
+  <meta property="og:url" content="https://lorenzobrundidia.com/about.html">
   <meta name="tdm-reservation" content="1">
   <meta name="theme-color" content="#000000">
-  <meta property="og:title" content="About — Lorenzo Brun Di Dia">
-  <meta property="og:description" content="Lorenzo Brun Di Dia. Character &amp; Groom Artist, third-year student at ARTFX Montpellier. Characters, creatures and fur.">
-  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Lorenzo Brun Di Dia">
+  <meta property="og:title" content="About Lorenzo Brun Di Dia, character artist at ARTFX">
+  <meta property="og:description" content="Lorenzo Brun Di Dia is a third-year Character Design student at ARTFX Montpellier. Background, skills and software: ZBrush, Maya, Houdini, Yeti.">
+  <meta property="og:type" content="profile">
+  <meta property="og:locale" content="en_US">
   <meta property="og:image" content="https://lorenzobrundidia.com/assets/images/partage.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="canonical" href="https://lorenzobrundidia.com/about.html">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="css/style.css?v=20261229-4">
-  <script src="data/site.js?v=20261229-4" defer></script>
-  <script src="data/projects.js?v=20261229-4" defer></script>
-  <script src="js/lightbox.js?v=20261229-4" defer></script>
-  <script src="js/app.js?v=20261229-4" defer></script>
+  <link rel="stylesheet" href="css/style.css?v=109433af">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"ProfilePage","url":"https://lorenzobrundidia.com/about.html","inLanguage":"en","mainEntity":{"@type":"Person","@id":"https://lorenzobrundidia.com/#lorenzo","name":"Lorenzo Brun Di Dia","url":"https://lorenzobrundidia.com/","image":"https://lorenzobrundidia.com/assets/images/about/portrait.webp","jobTitle":"Character & Groom Artist","description":"I build believable characters, from the first sculpt to the last strand of hair.","sameAs":["https://www.artstation.com/lorenzo_brun","https://www.linkedin.com/in/lorenzobrun/","https://www.instagram.com/lorenzo__bdd/"],"affiliation":{"@type":"CollegeOrUniversity","name":"ARTFX","url":"https://artfx.school/"},"knowsAbout":["Character modeling & sculpting","Grooming: hair, fur, facial hair","Texturing & lookdev","Retopology & UVs","Lighting & rendering","Full 3D pipeline","Maya","ZBrush","Substance 3D Painter","Yeti","Houdini","Blender","Arnold","Karma","V-Ray","Nuke","DaVinci Resolve"]}}]}</script>
+  <script src="data/site.js?v=109433af" defer></script>
+  <script src="data/projects.js?v=109433af" defer></script>
+  <script src="js/lightbox.js?v=109433af" defer></script>
+  <script src="js/app.js?v=109433af" defer onerror="document.documentElement.classList.remove('js')"></script>
 </head>
 <body data-page="about">
-  <a class="skip-link" href="#main">Skip to content</a>
-  <header class="site-header" id="site-header"></header>
-  <main id="main" tabindex="-1"><div id="page"></div></main>
-  <footer class="site-footer" id="site-footer"></footer>
-  <noscript><p class="container" style="padding:4rem 0">Please enable JavaScript to view this portfolio. Contact: brundidialorenzo@gmail.com</p></noscript>
+  <a class="skip-link" href="about.html#main">Skip to content</a>
+  <header class="site-header" id="site-header">
+      <div class="container site-header__inner">
+        <a class="brand" href="index.html">Lorenzo Brun Di Dia</a>
+        <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+        <nav class="nav" id="site-nav" aria-label="Menu">
+          <ul class="nav__list">
+            <li><a class="nav__link" href="work.html">Work</a></li><li><a class="nav__link" href="about.html" aria-current="page">About</a></li><li><a class="nav__link" href="contact.html">Contact</a></li>
+          </ul>
+          <div class="lang" role="group" aria-label="Language"><a href="about.html" data-lang="en" lang="en" hreflang="en" aria-current="true">EN</a><a href="fr/about.html" data-lang="fr" lang="fr" hreflang="fr">FR</a></div>
+        </nav>
+      </div></header>
+  <main id="main" tabindex="-1"><div id="page">
+      <section class="page-head container"><h1 class="title title--xl">About</h1></section>
+      <section class="container about">
+        <div class="about__portrait"><img src="assets/images/about/portrait.webp" alt="Lorenzo Brun Di Dia" width="1200" height="1500" fetchpriority="high" decoding="async" data-size="1200x1500" data-label="Your portrait here" onerror="window.Portfolio&&Portfolio.imgFail(this)"></div>
+        <div class="about__text">
+          <div>
+            <p class="lead">I&#39;m a third-year Character Design student at ARTFX in Montpellier. I sculpt characters and creatures, then I groom them: hair, fur, and the way it all moves.</p>
+            <div class="prose"><p>I have always loved drawing fantastic animals. I discovered 3D first and got interested in FX. When I found out I had a feel for sculpting, I moved to character design, and grooming let me combine the two: sculpting on one side, simulation on the other.</p></div>
+          </div>
+          <div class="about__cols">
+            <div><h2>Skills</h2><ul><li>Character modeling &amp; sculpting</li><li>Grooming: hair, fur, facial hair</li><li>Texturing &amp; lookdev</li><li>Retopology &amp; UVs</li><li>Lighting &amp; rendering</li><li>Full 3D pipeline</li></ul></div>
+            <div><h2>Software</h2><ul><li>Maya</li><li>ZBrush</li><li>Substance 3D Painter</li><li>Yeti</li><li>Houdini</li><li>Blender</li><li>Arnold</li><li>Karma</li><li>V-Ray</li><li>Nuke</li><li>DaVinci Resolve</li></ul></div>
+            <div><h2>Education</h2><p>ARTFX Montpellier<br>Character Design (3D), third year<br>Since 2024</p></div>
+            <div><h2>Languages</h2><p>French (native), English (professional)</p></div>
+          </div>
+        </div>
+      </section></div></main>
+  <footer class="site-footer" id="site-footer">
+      <div class="container">
+        <div class="site-footer__mail">
+          <p>Available for internships during school holidays.</p>
+          <a class="mail" href="mailto:brundidialorenzo@gmail.com">brundidialorenzo@gmail.com</a>
+        </div>
+        <ul class="socials"><li><a href="https://www.artstation.com/lorenzo_brun" target="_blank" rel="noopener">ArtStation<span class="visually-hidden"> (new tab)</span></a></li><li><a href="https://www.linkedin.com/in/lorenzobrun/" target="_blank" rel="noopener">LinkedIn<span class="visually-hidden"> (new tab)</span></a></li><li><a href="https://www.instagram.com/lorenzo__bdd/" target="_blank" rel="noopener">Instagram<span class="visually-hidden"> (new tab)</span></a></li></ul>
+        <div class="site-footer__bottom">
+          <span>© <span id="year">2026</span> Lorenzo Brun Di Dia</span>
+          <nav class="site-footer__legal" aria-label="Legal">
+            <a class="link" href="legal.html">Legal notice &amp; privacy</a>
+            <a class="link" href="terms.html">Terms of use</a>
+          </nav>
+          <a class="link" href="about.html#main">Back to top</a>
+        </div>
+      </div></footer>
 </body>
 </html>

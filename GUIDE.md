@@ -26,12 +26,21 @@ Le reste (mise en page, animations, etc.) se fait tout seul.
 
 ---
 
+## À retenir : après chaque modification
+
+Double-clique sur **`Mettre a jour le site.bat`**. Il réécrit toutes les pages, en anglais et en français, à partir de `data/`. Sans cela, ta modification n'apparaît pas. (Il a besoin de Node.js, déjà installé sur ton PC.)
+
+- Les pages `.html`, `fr/`, `projects/`, `sitemap.xml` et `robots.txt` sont écrites par ce script : ne les modifie pas à la main.
+- Chaque projet a son adresse : `projects/lionne.html` en anglais, `fr/projects/lionne.html` en français. Elle vient du `slug` : évite de le changer une fois le projet en ligne.
+- **Google** : les titres et descriptions sont dans `data/site.js` (bloc `seo`) et dans chaque projet (`seo`). `coverAlt` et `alt` décrivent les images.
+- **Image de partage d'un projet** : `assets/images/partage/<slug>.jpg`, en 1200 × 630. Sans elle, l'image générale est utilisée.
+
 ## 1. Ce qu'il y a dans le dossier
 
 ```
 index.html          Page d'accueil          ┐
 work.html           Grille des projets      │  Ne pas modifier :
-project.html        Modèle de page projet   │  ces pages se remplissent
+project.html        Renvoi des anciens liens  │  ces pages se remplissent
 about.html          Page About              │  toutes seules.
 contact.html        Page Contact            │
 404.html            Page "introuvable"      ┘
@@ -166,11 +175,13 @@ Enregistre, appuie sur F5 : le projet apparaît sur la page Work (et sur l'accue
 
 | Champ | Obligatoire ? | Rôle |
 |---|---|---|
-| `slug` | **oui** | Identifiant unique = nom exact du dossier d'images. Il apparaît dans l'adresse de la page : `project.html?p=forest-spirit` |
+| `slug` | **oui** | Identifiant unique = nom exact du dossier d'images. Il apparaît dans l'adresse de la page : `projects/forest-spirit.html` |
 | `title` | **oui** | Titre affiché |
 | `category` | conseillé | `"Groom"` ou plusieurs : `["Character", "Groom"]`. |
 | `year` | conseillé | Année, sans guillemets |
 | `featured` | non | `true` = affiché sur l'accueil (6 maximum, du plus récent au plus ancien) |
+| `seo` | conseillé | `title` et `description` affichés par Google |
+| `coverAlt` | conseillé | Description de l'image de couverture |
 | `short` | conseillé | La ligne sous le nom du projet, sur l'accueil et la page Projets |
 | `team` | non | Qui a fait le reste, pour un projet d'équipe |
 | `passes` | non | Curseur « du maillage au pelage » : des images de même cadrage, dans l'ordre (exemple : la lionne) |
@@ -417,7 +428,7 @@ En dernier recours : **Ctrl + Z** dans ton éditeur pour annuler tes dernières 
 
 **Je ne vois pas mes modifications**
 Enregistre le fichier (Ctrl + S), puis **Ctrl + F5** dans le navigateur (rechargement complet). En ligne, attends 1 à 2 minutes après l'envoi.
-Les navigateurs gardent les fichiers du site en mémoire jusqu'à 10 minutes. Pour forcer tous les visiteurs à recharger tout de suite, les pages HTML appellent les fichiers avec un numéro de version (`style.css?v=20261101-2`) : il suffit de changer ce numéro dans toutes les pages (je le fais à chaque mise en ligne).
+Les navigateurs gardent les fichiers du site en mémoire jusqu'à 10 minutes. Pour forcer tous les visiteurs à recharger tout de suite, les pages HTML appellent les fichiers avec un numéro de version (`style.css?v=20261101-2`) : ce numéro change tout seul quand tu lances `Mettre a jour le site.bat`.
 
 **Le modèle 3D ne s'affiche pas sur mon PC**
 C'est normal en double-cliquant sur `index.html` : utilise Live Server (section 2). En ligne, cela fonctionne.

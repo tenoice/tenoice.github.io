@@ -40,6 +40,11 @@ window.PROJECTS = [
       fr: "Une lionne pensée pour les gros plans. Je m'occupe du personnage, du groom et de la simulation du pelage.\n\nLe pelage est fait dans Houdini, zone par zone : corps, cou et ventre, visage, oreilles, moustaches. Chaque zone a ses propres guides, ce qui permet de régler la direction, la longueur et la densité des poils sans toucher au reste. La simulation anime ensuite ces guides, et le poil suit.\n\nLes images de cette page sont des rendus de présentation, faits pour juger le pelage en pleine lumière.",
     },
     cover: "cover.webp",
+    coverAlt: { en: "Close-up of the 3D lioness looking at the camera, warm savanna light", fr: "Gros plan de la lionne 3D face caméra, lumière chaude de savane" },
+    seo: {                                    // ce que Google affiche
+      title: { en: "Lioness, 3D character and Houdini fur groom", fr: "Lionne 3D, personnage et groom de fourrure Houdini" },
+      description: { en: "A 3D lioness built for close-ups: character, fur groom in Houdini and coat simulation, shown from mesh to guides to final Karma render.", fr: "Une lionne 3D pensée pour les gros plans : personnage, groom de fourrure dans Houdini et simulation du pelage, du maillage au rendu Karma." },
+    },
     thumbnail: "cover.webp",
     // passes = curseur : des images de MÊME cadrage qui se recouvrent l'une après l'autre
     passes: {
@@ -57,8 +62,8 @@ window.PROJECTS = [
       { url: "lookdev.mp4", poster: "wide.webp",  loop: true, caption: { en: "Lookdev", fr: "Lookdev" } },
     ],
     gallery: [
-      { src: "portrait-open.webp", size: "1920x1080" },
-      { src: "portrait-side.webp", size: "1920x1080" },
+      { src: "portrait-open.webp", size: "1920x1080", alt: { en: "3D lioness with her mouth open, colour chart in the corner", fr: "Lionne 3D gueule ouverte, mire de couleurs dans l'angle" } },
+      { src: "portrait-side.webp", size: "1920x1080", alt: { en: "3D lioness turning her head, three-quarter view", fr: "Lionne 3D qui tourne la tête, vue de trois quarts" } },
     ],
     breakdown: [],
     challenges: [
@@ -92,25 +97,30 @@ window.PROJECTS = [
       fr: "Un mélange de projets personnels et de travaux de 2e année à ARTFX. Je suis fier du résultat.\n\nJe me suis surtout concentré sur le creature design et le CFX, en particulier le groom avec Yeti (Peregrine Labs). Cette direction est née du projet Neytiri.",
     },
     cover: "cover.webp",
+    coverAlt: { en: "The 3D Sinraptor in a forest, demoreel still", fr: "Le Sinraptor 3D en forêt, image de la demoreel" },
+    seo: {                                    // ce que Google affiche
+      title: { en: "Demoreel 2026, characters, groom and assets", fr: "Demoreel 2026, personnages, groom et assets" },
+      description: { en: "The 2026 demoreel of Lorenzo Brun Di Dia, shot by shot: Neytiri, Sinraptor, phoenix, Alien, Formula 1 and diorama.", fr: "La demoreel 2026 de Lorenzo Brun Di Dia, plan par plan : Neytiri, Sinraptor, phénix, Alien, Formule 1 et diorama." },
+    },
     thumbnail: "thumb.webp",
     videosFirst: true,                        // la vidéo s'affiche avant la galerie
     videos: [
       { url: "assets/video/showreel.mp4", poster: "assets/video/showreel-poster.webp", caption: "Demoreel 2026" },
     ],
     gallery: [
-      { src: "05-neytiri.webp",          size: "1920x804", caption: "Neytiri: sculpt, texturing, groom" },
-      { src: "06-neytiri-closeup.webp",  size: "1920x804" },
-      { src: "01-sinraptor.webp",        size: "1920x804", caption: "Sinraptor: full pipeline" },
-      { src: "03-alien.webp",            size: "1920x804", caption: { en: "Alien, Out of Sight: texturing, and sculpt with Nicolas Piedallu", fr: "Alien, Out of Sight : texturing, et sculpt avec Nicolas Piedallu" } },
-      { src: "02-phoenix.webp",          size: "1920x804", caption: "Phoenix, Encapsulated World" },
-      { src: "04-formule1.webp",         size: "1920x804", caption: "Formule 1: hard surface" },
-      { src: "07-diorama.webp",          size: "1920x804", caption: "Diorama: hard surface, comp" },
+      { src: "05-neytiri.webp",          size: "1920x804", alt: { en: "Neytiri 3D render, front view with braided hair", fr: "Rendu 3D de Neytiri de face, cheveux tressés" }, caption: "Neytiri: sculpt, texturing, groom" },
+      { src: "06-neytiri-closeup.webp",  size: "1920x804", alt: { en: "Close-up of Neytiri's eyes", fr: "Gros plan des yeux de Neytiri" } },
+      { src: "01-sinraptor.webp",        size: "1920x804", alt: { en: "Sinraptor raising its head in a forest", fr: "Le Sinraptor lève la tête dans une forêt" }, caption: "Sinraptor: full pipeline" },
+      { src: "03-alien.webp",            size: "1920x804", alt: { en: "Soldier and creature near a yellow car, Alien: Out of Sight shot", fr: "Un soldat et une créature près d'une voiture jaune, plan d'Alien, Out of Sight" }, caption: { en: "Alien, Out of Sight: texturing, and sculpt with Nicolas Piedallu", fr: "Alien, Out of Sight : texturing, et sculpt avec Nicolas Piedallu" } },
+      { src: "02-phoenix.webp",          size: "1920x804", alt: { en: "Golden phoenix spreading its wings inside a glass sphere", fr: "Phénix doré déployant ses ailes dans une sphère de verre" }, caption: "Phoenix, Encapsulated World" },
+      { src: "04-formule1.webp",         size: "1920x804", alt: { en: "Red Formula 1 car framed by light tubes", fr: "Formule 1 rouge entourée de tubes lumineux" }, caption: "Formule 1: hard surface" },
+      { src: "07-diorama.webp",          size: "1920x804", alt: { en: "Diorama of a warmly lit lounge at night", fr: "Diorama d'un salon à l'éclairage chaud, de nuit" }, caption: "Diorama: hard surface, comp" },
     ],
     breakdown: [
       { title: "Neytiri, groom", text: { en: "Grayscale, wireframe, guide curves, strand IDs and groom beauty.", fr: "Grayscale, wireframe, courbes guides, strand IDs et beauty du groom." },
-        images: [{ src: "bd-neytiri-groom.webp", size: "1920x804" }] },
+        images: [{ src: "bd-neytiri-groom.webp", size: "1920x804", alt: { en: "Neytiri groom sheet: grayscale, wireframe, groom beauty, strand ID and guide curves", fr: "Planche de groom de Neytiri : grayscale, wireframe, beauty, strand ID et courbes guides" } }] },
       { title: "Sinraptor, rig & anim", text: { en: "Final animation, controls, joints and alpha passes.", fr: "Animation finale, contrôleurs, joints et passes alpha." },
-        images: [{ src: "bd-sinraptor-rig.webp", size: "1920x804" }] },
+        images: [{ src: "bd-sinraptor-rig.webp", size: "1920x804", alt: { en: "Rig sheet of the Sinraptor: final animation, controls, joints and alpha", fr: "Planche de rig du Sinraptor : animation finale, contrôleurs, joints et alpha" } }] },
     ],
   },
 
@@ -133,20 +143,25 @@ window.PROJECTS = [
       fr: "Une étude de personnage de Neytiri, d'Avatar : sculpt, textures et un groom complet de tresses.\n\nC'est le projet qui a lancé mon intérêt pour le travail de créature et le CFX : mon premier vrai groom sous Yeti (Peregrine Labs). Tout, dans ce workflow, était nouveau pour moi.",
     },
     cover: "cover.webp",
+    coverAlt: { en: "Close-up of Neytiri's yellow eyes and blue skin, 3D render", fr: "Gros plan sur les yeux jaunes et la peau bleue de Neytiri, rendu 3D" },
+    seo: {                                    // ce que Google affiche
+      title: { en: "Neytiri, 3D character study and Yeti groom", fr: "Neytiri, étude de personnage 3D et groom Yeti" },
+      description: { en: "A 3D character study of Neytiri from Avatar: ZBrush sculpt, skin textures and a full braided groom made with Yeti.", fr: "Une étude de personnage 3D de Neytiri, d'Avatar : sculpt ZBrush, textures de peau et un groom complet de tresses avec Yeti." },
+    },
     thumbnail: "thumb.webp",
     gallery: [
-      { src: "01-front.webp",         size: "1920x804" },
-      { src: "02-three-quarter.webp", size: "1920x804" },
-      { src: "03-back.webp",          size: "1920x804" },
-      { src: "04-closeup.webp",       size: "1920x804" },
+      { src: "01-front.webp",         size: "1920x804", alt: { en: "Neytiri 3D render, front view with braided hair", fr: "Rendu 3D de Neytiri de face, cheveux tressés" } },
+      { src: "02-three-quarter.webp", size: "1920x804", alt: { en: "Neytiri 3D render, three-quarter view", fr: "Rendu 3D de Neytiri de trois quarts" } },
+      { src: "03-back.webp",          size: "1920x804", alt: { en: "Neytiri from behind, long braided groom", fr: "Neytiri de dos, long groom de tresses" } },
+      { src: "04-closeup.webp",       size: "1920x804", alt: { en: "Close-up of Neytiri's eyes and luminous freckles", fr: "Gros plan des yeux et des points lumineux de Neytiri" } },
     ],
     breakdown: [
       { title: "Sculpt & groom", text: { en: "Grayscale, wireframe, guide curves, strand IDs and groom beauty.", fr: "Grayscale, wireframe, courbes guides, strand IDs et beauty du groom." },
-        images: [{ src: "bd-groom-sheet.webp", size: "1920x804" }] },
+        images: [{ src: "bd-groom-sheet.webp", size: "1920x804", alt: { en: "Neytiri groom sheet: grayscale, wireframe, groom beauty, strand ID and guide curves", fr: "Planche de groom de Neytiri : grayscale, wireframe, beauty, strand ID et courbes guides" } }] },
       { title: "Textured", text: { en: "Skin textures and headband before the groom.", fr: "Textures de peau et bandeau, avant le groom." },
         images: [
-          { src: "bd-textured-front.webp", size: "1000x804", half: true },
-          { src: "bd-textured-34.webp",    size: "1000x804", half: true },
+          { src: "bd-textured-front.webp", size: "1000x804", alt: { en: "Textured Neytiri before the groom, front view", fr: "Neytiri texturée avant le groom, de face" }, half: true },
+          { src: "bd-textured-34.webp",    size: "1000x804", alt: { en: "Textured Neytiri before the groom, three-quarter view", fr: "Neytiri texturée avant le groom, de trois quarts" }, half: true },
         ] },
       { title: "Compositing", text: { en: "Final comp on the left, render before compositing on the right.", fr: "Compositing final à gauche, rendu avant compositing à droite." },
         // compare = slider avant / après (l'« avant » s'affiche à droite)
@@ -173,6 +188,11 @@ window.PROJECTS = [
       fr: "Un Sinraptor complet, de la première sculpture au plan final. J'ai pris en charge tout le pipeline de production : sculpt et modélisation, puis retopologie et baking pour un maillage propre et optimisé. J'ai ensuite conçu le rig et animé la créature pour lui donner vie.\n\nPour les textures, j'ai combiné Substance Painter et des détails peints à la main dans Blender. J'ai aussi construit l'environnement dans Blender, puis réalisé le compositing dans Nuke pour obtenir le rendu final. Ce workflow de bout en bout m'a permis de pousser le réalisme de la peau et l'intégration globale du plan.",
     },
     cover: "render-head.webp",                // rendu ArtStation (net, sans compression vidéo)
+    coverAlt: { en: "Head of the 3D Sinraptor in profile, detailed scales on black", fr: "Tête du Sinraptor 3D de profil, écailles détaillées sur fond noir" },
+    seo: {                                    // ce que Google affiche
+      title: { en: "Sinraptor, 3D dinosaur from sculpt to comp", fr: "Sinraptor, dinosaure 3D du sculpt au compositing" },
+      description: { en: "A complete 3D Sinraptor: sculpt, retopology, texturing, rig, animation, forest environment in Blender and compositing in Nuke.", fr: "Un Sinraptor 3D complet : sculpt, retopologie, textures, rig, animation, décor de forêt dans Blender et compositing dans Nuke." },
+    },
     thumbnail: "thumb.webp",                  // gros plan de la tête (vignette de l'accueil et de Work)
     videosFirst: true,
     videos: [
@@ -180,33 +200,33 @@ window.PROJECTS = [
       { url: "shot-forest.mp4",  poster: "shot-forest-poster.webp",  caption: "Forest shot" },
     ],
     gallery: [
-      { src: "01-closeup.webp",   size: "1920x804" },
-      { src: "02-forest.webp",    size: "1920x804" },
+      { src: "01-closeup.webp",   size: "1920x804", alt: { en: "Sinraptor close-up between trees, warm light", fr: "Gros plan du Sinraptor entre les arbres, lumière chaude" } },
+      { src: "02-forest.webp",    size: "1920x804", alt: { en: "Sinraptor raising its head in a forest", fr: "Le Sinraptor lève la tête dans une forêt" } },
     ],
     breakdown: [
       { title: "Sculpt", text: { en: "Retopologized mesh, then the detailed sculpt.", fr: "Maillage retopologisé, puis le sculpt détaillé." },
         images: [
-          { src: "bd-retopo.webp",   size: "1187x667", half: true, caption: "Retopo" },
-          { src: "bd-detailed.webp", size: "1188x667", half: true, caption: "Detailed sculpt" },
+          { src: "bd-retopo.webp",   size: "1187x667", alt: { en: "Retopologized Sinraptor model, side view", fr: "Modèle retopologisé du Sinraptor, de profil" }, half: true, caption: "Retopo" },
+          { src: "bd-detailed.webp", size: "1188x667", alt: { en: "Detailed Sinraptor sculpt, side view", fr: "Sculpt détaillé du Sinraptor, de profil" }, half: true, caption: "Detailed sculpt" },
         ] },
       { title: "Texture", text: { en: "Substance Painter textures with hand-painted details in Blender.", fr: "Textures Substance Painter et détails peints à la main dans Blender." },
         images: [
-          { src: "bd-textured.webp",     size: "1183x667" },
-          { src: "bd-sculpt-side.webp",  size: "1000x804", half: true },
-          { src: "bd-sculpt-front.webp", size: "1000x804", half: true },
+          { src: "bd-textured.webp",     size: "1183x667", alt: { en: "Textured Sinraptor, side view on black", fr: "Sinraptor texturé, de profil sur fond noir" } },
+          { src: "bd-sculpt-side.webp",  size: "1000x804", alt: { en: "Textured Sinraptor posed on a stone base, side view", fr: "Sinraptor texturé posé sur un socle en pierre, de profil" }, half: true },
+          { src: "bd-sculpt-front.webp", size: "1000x804", alt: { en: "Textured Sinraptor posed on a stone base, three-quarter view", fr: "Sinraptor texturé posé sur un socle en pierre, de trois quarts" }, half: true },
         ] },
       { title: "Rig & anim", text: { en: "Rig, then final animation with controls, joints and alpha passes.", fr: "Rig, puis animation finale avec contrôleurs, joints et passes alpha." },
         images: [
-          { src: "bd-rigged.webp", size: "1189x668" },
-          { src: "bd-rig.webp",    size: "1920x804" },
+          { src: "bd-rigged.webp", size: "1189x668", alt: { en: "Sinraptor with its rig controls", fr: "Le Sinraptor avec les contrôleurs de son rig" } },
+          { src: "bd-rig.webp",    size: "1920x804", alt: { en: "Rig sheet of the Sinraptor: final animation, controls, joints and alpha", fr: "Planche de rig du Sinraptor : animation finale, contrôleurs, joints et alpha" } },
         ] },
       { title: "Set dressing", text: { en: "Clay render, then the forest set built around the creature in Blender.", fr: "Rendu clay, puis le décor de forêt construit autour de la créature dans Blender." },
         images: [
-          { src: "bd-clay.webp", size: "1000x804", half: true },
-          { src: "bd-set.webp",  size: "1000x804", half: true },
+          { src: "bd-clay.webp", size: "1000x804", alt: { en: "Clay render of the Sinraptor", fr: "Rendu clay du Sinraptor" }, half: true },
+          { src: "bd-set.webp",  size: "1000x804", alt: { en: "Clay Sinraptor in the forest set", fr: "Sinraptor en clay dans le décor de forêt" }, half: true },
         ] },
       { title: "Render & comp", text: { en: "Final lighting, render and compositing in Nuke.", fr: "Éclairage, rendu et compositing finaux dans Nuke." },
-        images: [{ src: "bd-comp.webp", size: "1920x804" }] },
+        images: [{ src: "bd-comp.webp", size: "1920x804", alt: { en: "Final composited shot of the Sinraptor in the forest", fr: "Plan final composité du Sinraptor en forêt" } }] },
     ],
   },
 
@@ -229,35 +249,40 @@ window.PROJECTS = [
       fr: "Un casque de science-fiction, mené du concept jusqu'au rendu final.\n\nJ'ai rassemblé des casques aux formes organiques, presque insectoïdes, et des designs techniques avec tubes, respirateurs et modules latéraux. Des références organiques, j'ai gardé les volumes fluides et une mâchoire séparée, pour que le casque se lise comme une carapace plutôt que comme un équipement militaire. Les casques techniques m'ont donné le module d'oreille rond et la buse arrière. Pour la palette, j'ai choisi une base presque entièrement noire, deux capteurs turquoise sur le front et une visière ambre foncé, avec une fine texture de maille qui rappelle les grilles des respirateurs.",
     },
     cover: "cover-profile.webp",              // profil, rendu Karma XPU
+    coverAlt: { en: "Black sci-fi helmet with an amber visor, side view on a grey background", fr: "Casque de science-fiction noir à visière ambre, de profil sur fond gris" },
+    seo: {                                    // ce que Google affiche
+      title: { en: "N7-T1.2, 3D sci-fi helmet", fr: "N7-T1.2, casque de science-fiction 3D" },
+      description: { en: "N7-T1.2, a black sci-fi helmet with an amber visor: concept, hard surface modeling, UVs, texturing in Substance Painter and lookdev.", fr: "N7-T1.2, un casque de science-fiction noir à visière ambre : concept, modélisation hard surface, UVs, textures Substance Painter et lookdev." },
+    },
     thumbnail: "thumb.webp",                  // affiche verticale
     videosFirst: true,
     videos: [{ url: "film.mp4", poster: "render-side.webp", caption: { en: "Presentation film", fr: "Film de présentation" } }],
     gallery: [
-      { src: "presentation.webp",     size: "2560x1440", caption: "N7-T1.2" },
-      { src: "render-reveal.webp",  size: "2560x1440", caption: "Reveal" },
-      { src: "render-shadow.webp",  size: "2560x1440", half: true, caption: "In the shadows" },
-      { src: "render-side.webp",    size: "2560x1440", half: true, caption: "Side view" },
-      { src: "render-lookdev.webp", size: "2560x1440", caption: "Lookdev setup" },
+      { src: "presentation.webp",     size: "2560x1440", alt: { en: "N7-T1.2 title image, black helmet in front of large letters", fr: "Image titre du N7-T1.2, casque noir devant de grandes lettres" }, caption: "N7-T1.2" },
+      { src: "render-reveal.webp",  size: "2560x1440", alt: { en: "Front of the helmet lit from above, amber visor and two cyan sensors", fr: "Le casque de face éclairé d'en haut, visière ambre et deux capteurs cyan" }, caption: "Reveal" },
+      { src: "render-shadow.webp",  size: "2560x1440", alt: { en: "Front of the helmet in shadow, amber visor glowing", fr: "Le casque de face dans l'ombre, visière ambre" }, half: true, caption: "In the shadows" },
+      { src: "render-side.webp",    size: "2560x1440", alt: { en: "Side of the helmet, round ear module and amber visor", fr: "Le casque de profil, module d'oreille rond et visière ambre" }, half: true, caption: "Side view" },
+      { src: "render-lookdev.webp", size: "2560x1440", alt: { en: "Helmet on a lookdev set with softboxes, colour chart and reference spheres", fr: "Le casque sur un plateau de lookdev avec boîtes à lumière, mire et sphères de référence" }, caption: "Lookdev setup" },
     ],
     breakdown: [
       { title: "Concept", text: { en: "Exploring the line, concept line, then color concept.", fr: "Recherche de silhouette, line de concept, puis concept couleur." },
-        images: [{ src: "bd-concept.webp", size: "2550x860" }] },
+        images: [{ src: "bd-concept.webp", size: "2550x860", alt: { en: "Helmet concept: silhouette sketches, line drawing and colour version", fr: "Concept du casque : croquis de silhouettes, dessin au trait et version couleur" } }] },
       { title: "Modeling", text: {
           en: "Between the concept phase and the 3D model, the helmet's appearance evolved: the slit became an amber, wraparound visor; the row of LEDs was replaced by two cyan sensors; the cables vanished, giving way to a smooth shell featuring round ports; and the chin section now retains only its perforated grille.",
           fr: "Entre la phase de concept et le modèle 3D, l'apparence du casque a évolué : la fente est devenue une visière ambre enveloppante, la rangée de LED a laissé place à deux capteurs cyan, les câbles ont disparu au profit d'une coque lisse percée de ports ronds, et la mentonnière ne garde plus que sa grille perforée." },
         images: [
-          { src: "bd-wire-lookdev.webp", size: "2560x1440" },
+          { src: "bd-wire-lookdev.webp", size: "2560x1440", alt: { en: "Wireframe of the helmet on the lookdev set", fr: "Maillage du casque sur le plateau de lookdev" } },
         ] },
       { title: "UVs", text: { en: "UV layout checked with a test pattern.", fr: "Dépliage UV vérifié avec une mire de test." },
         images: [
-          { src: "bd-uv-lookdev.webp", size: "2560x1440" },
+          { src: "bd-uv-lookdev.webp", size: "2560x1440", alt: { en: "Helmet covered with a coloured UV test pattern", fr: "Casque recouvert d'une mire UV colorée" } },
         ] },
       { title: "Textures", text: { en: "Four materials: the main mesh shell, the secondary surfaces, cables & caps, and the amber glass of the visor.", fr: "Quatre matériaux : la coque principale maillée, les surfaces secondaires, les câbles et embouts, et le verre ambre de la visière." },
         images: [
-          { src: "bd-mat-main.webp",      size: "900x900", half: true, caption: "Main" },
-          { src: "bd-mat-secondary.webp", size: "900x900", half: true, caption: "Secondary" },
-          { src: "bd-mat-cables.webp",    size: "900x900", half: true, caption: "Cables / Caps" },
-          { src: "bd-mat-glass.webp",     size: "900x900", half: true, caption: "Glass" },
+          { src: "bd-mat-main.webp",      size: "900x900", alt: { en: "Material ball of the main shell, black with a hexagonal mesh", fr: "Sphère de matériau de la coque, noir à maille hexagonale" }, half: true, caption: "Main" },
+          { src: "bd-mat-secondary.webp", size: "900x900", alt: { en: "Material ball of the secondary surfaces, satin black", fr: "Sphère de matériau des surfaces secondaires, noir satiné" }, half: true, caption: "Secondary" },
+          { src: "bd-mat-cables.webp",    size: "900x900", alt: { en: "Material ball of the cables and caps, matte black", fr: "Sphère de matériau des câbles et embouts, noir mat" }, half: true, caption: "Cables / Caps" },
+          { src: "bd-mat-glass.webp",     size: "900x900", alt: { en: "Material ball of the visor, amber glass", fr: "Sphère de matériau de la visière, verre ambre" }, half: true, caption: "Glass" },
         ] },
       { title: "Visor", text: { en: "With visor on the left, without on the right.", fr: "Avec visière à gauche, sans visière à droite." },
         compare: { before: "render-no-visor.webp", after: "render-visor.webp", size: "2560x1440" } },
