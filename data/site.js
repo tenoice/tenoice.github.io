@@ -59,7 +59,7 @@ window.SITE = {
      description = le texte sous le titre (155 caractères au plus)
      googleVerification = code donné par Google Search Console (méthode « Balise HTML »), facultatif */
   seo: {
-    googleVerification: "",
+    googleVerification: "zmgZwiyYMp3GRpPP-_NsjnnLdTEI8AYQ0MTmmCr-iGw",
     home: {
       title: { en: "Lorenzo Brun Di Dia, 3D Character & Groom Artist", fr: "Lorenzo Brun Di Dia, Character & Groom Artist 3D" },
       description: { en: "Portfolio of Lorenzo Brun Di Dia, character and groom artist studying at ARTFX Montpellier: 3D characters, creatures, hair and fur.", fr: "Portfolio de Lorenzo Brun Di Dia, character et groom artist, étudiant à ARTFX Montpellier : personnages 3D, créatures, cheveux et fourrure." },
