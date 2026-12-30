@@ -5,7 +5,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <base href="../../">
-  <script>document.documentElement.classList.add("js")</script>
+  <script>document.documentElement.classList.add("js");try{if(localStorage.getItem("theme")==="light")document.documentElement.dataset.theme="light"}catch(e){};try{sessionStorage.setItem("intro","vue")}catch(e){}</script>
   <title>Sinraptor, dinosaure 3D du sculpt au compositing, Lorenzo Brun Di Dia</title>
   <meta name="description" content="Un Sinraptor 3D complet : sculpt, retopologie, textures, rig, animation, décor de forêt dans Blender et compositing dans Nuke.">
   <link rel="canonical" href="https://lorenzobrundidia.com/fr/projects/sinraptor.html">
@@ -25,12 +25,13 @@
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="assets/favicon.svg?v=2" type="image/svg+xml">
-  <link rel="stylesheet" href="css/style.css?v=95c5e6cc">
+  <link rel="stylesheet" href="css/style.css?v=ff6824b5">
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"VisualArtwork","name":"Sinraptor","url":"https://lorenzobrundidia.com/fr/projects/sinraptor.html","description":"Un Sinraptor 3D complet : sculpt, retopologie, textures, rig, animation, décor de forêt dans Blender et compositing dans Nuke.","image":"https://lorenzobrundidia.com/assets/images/projects/sinraptor/render-head.webp","inLanguage":"fr","dateCreated":"2026-02","artform":"3D","keywords":"Character, Personal, ZBrush, Substance 3D Painter, Blender, Nuke","creator":{"@type":"Person","@id":"https://lorenzobrundidia.com/#lorenzo","name":"Lorenzo Brun Di Dia","url":"https://lorenzobrundidia.com/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Lorenzo Brun Di Dia","item":"https://lorenzobrundidia.com/fr/"},{"@type":"ListItem","position":2,"name":"Projets","item":"https://lorenzobrundidia.com/fr/work.html"},{"@type":"ListItem","position":3,"name":"Sinraptor","item":"https://lorenzobrundidia.com/fr/projects/sinraptor.html"}]}]}</script>
-  <script src="data/site.js?v=95c5e6cc" defer></script>
-  <script src="data/projects.js?v=95c5e6cc" defer></script>
-  <script src="js/lightbox.js?v=95c5e6cc" defer></script>
-  <script src="js/app.js?v=95c5e6cc" defer onerror="document.documentElement.classList.remove('js')"></script>
+  <script src="data/site.js?v=ff6824b5" defer></script>
+  <script src="data/projects.js?v=ff6824b5" defer></script>
+  <script src="js/lightbox.js?v=ff6824b5" defer></script>
+  <script src="js/app.js?v=ff6824b5" defer onerror="document.documentElement.classList.remove('js','intro')"></script>
+  <script src="js/sound.js?v=ff6824b5" defer></script>
 </head>
 <body data-page="project" data-slug="sinraptor">
   <a class="skip-link" href="fr/projects/sinraptor.html#main">Aller au contenu</a>

@@ -5,7 +5,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <base href="../">
-  <script>document.documentElement.classList.add("js")</script>
+  <script>document.documentElement.classList.add("js");try{if(localStorage.getItem("theme")==="light")document.documentElement.dataset.theme="light"}catch(e){};try{sessionStorage.setItem("intro","vue")}catch(e){}</script>
   <title>Projets 3D : personnages, créatures et groom, Lorenzo Brun Di Dia</title>
   <meta name="description" content="Lionne, Sinraptor, Neytiri, casque N7-T1.2 : les projets 3D de Lorenzo Brun Di Dia, du sculpt au groom, au lookdev et au rendu final.">
   <link rel="canonical" href="https://lorenzobrundidia.com/fr/work.html">
@@ -25,11 +25,12 @@
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="assets/favicon.svg?v=2" type="image/svg+xml">
-  <link rel="stylesheet" href="css/style.css?v=95c5e6cc">
-  <script src="data/site.js?v=95c5e6cc" defer></script>
-  <script src="data/projects.js?v=95c5e6cc" defer></script>
-  <script src="js/lightbox.js?v=95c5e6cc" defer></script>
-  <script src="js/app.js?v=95c5e6cc" defer onerror="document.documentElement.classList.remove('js')"></script>
+  <link rel="stylesheet" href="css/style.css?v=ff6824b5">
+  <script src="data/site.js?v=ff6824b5" defer></script>
+  <script src="data/projects.js?v=ff6824b5" defer></script>
+  <script src="js/lightbox.js?v=ff6824b5" defer></script>
+  <script src="js/app.js?v=ff6824b5" defer onerror="document.documentElement.classList.remove('js','intro')"></script>
+  <script src="js/sound.js?v=ff6824b5" defer></script>
 </head>
 <body data-page="work">
   <a class="skip-link" href="fr/work.html#main">Aller au contenu</a>
@@ -49,7 +50,7 @@
       <section class="container" aria-label="Tous les projets">
         <ul class="works">
       <li class="reveal">
-        <a class="work" href="fr/projects/lionne.html">
+        <a class="work" href="fr/projects/lionne.html" data-loop="assets/images/projects/lionne/cover-loop.mp4">
           <div class="work__media"><img src="assets/images/projects/lionne/cover.webp" alt="" width="1920" height="1080" loading="lazy" decoding="async" data-size="1920x1080" data-label="" onerror="window.Portfolio&&Portfolio.imgFail(this)"></div>
           <div class="credit">
             <div>
@@ -61,7 +62,7 @@
         </a>
       </li>
       <li class="reveal half">
-        <a class="work" href="fr/projects/n7-t1-2.html">
+        <a class="work" href="fr/projects/n7-t1-2.html" data-loop="assets/images/projects/n7-t1-2/cover-loop.mp4">
           <div class="work__media"><img src="assets/images/projects/n7-t1-2/cover-profile.webp" alt="" width="1920" height="1080" loading="lazy" decoding="async" data-size="1920x1080" data-label="" onerror="window.Portfolio&&Portfolio.imgFail(this)"></div>
           <div class="credit">
             <div>
@@ -73,7 +74,7 @@
         </a>
       </li>
       <li class="reveal half">
-        <a class="work" href="fr/projects/sinraptor.html">
+        <a class="work" href="fr/projects/sinraptor.html" data-loop="assets/images/projects/sinraptor/cover-loop.mp4">
           <div class="work__media"><img src="assets/images/projects/sinraptor/render-head.webp" alt="" width="1920" height="1080" loading="lazy" decoding="async" data-size="1920x1080" data-label="" onerror="window.Portfolio&&Portfolio.imgFail(this)"></div>
           <div class="credit">
             <div>

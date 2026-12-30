@@ -4,7 +4,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <script>var l;try{l=localStorage.getItem("lang")}catch(e){}if(l?l==="fr":/^fr/i.test(navigator.language))location.replace("fr/contact.html"+location.hash);document.documentElement.classList.add("js")</script>
+  <script>var l;try{l=localStorage.getItem("lang")}catch(e){}if(l?l==="fr":/^fr/i.test(navigator.language))location.replace("fr/contact.html"+location.hash);document.documentElement.classList.add("js");try{if(localStorage.getItem("theme")==="light")document.documentElement.dataset.theme="light"}catch(e){};try{sessionStorage.setItem("intro","vue")}catch(e){}</script>
   <title>Contact Lorenzo Brun Di Dia, 3D character and groom artist</title>
   <meta name="description" content="Contact Lorenzo Brun Di Dia for an internship during school holidays or a 3D character, creature or groom project.">
   <link rel="canonical" href="https://lorenzobrundidia.com/contact.html">
@@ -24,11 +24,12 @@
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="assets/favicon.svg?v=2" type="image/svg+xml">
-  <link rel="stylesheet" href="css/style.css?v=95c5e6cc">
-  <script src="data/site.js?v=95c5e6cc" defer></script>
-  <script src="data/projects.js?v=95c5e6cc" defer></script>
-  <script src="js/lightbox.js?v=95c5e6cc" defer></script>
-  <script src="js/app.js?v=95c5e6cc" defer onerror="document.documentElement.classList.remove('js')"></script>
+  <link rel="stylesheet" href="css/style.css?v=ff6824b5">
+  <script src="data/site.js?v=ff6824b5" defer></script>
+  <script src="data/projects.js?v=ff6824b5" defer></script>
+  <script src="js/lightbox.js?v=ff6824b5" defer></script>
+  <script src="js/app.js?v=ff6824b5" defer onerror="document.documentElement.classList.remove('js','intro')"></script>
+  <script src="js/sound.js?v=ff6824b5" defer></script>
 </head>
 <body data-page="contact">
   <a class="skip-link" href="contact.html#main">Skip to content</a>

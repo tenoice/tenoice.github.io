@@ -181,7 +181,7 @@ Enregistre, appuie sur F5 : le projet apparaît sur la page Work (et sur l'accue
 | `year` | conseillé | Année, sans guillemets |
 | `featured` | non | `true` = affiché sur l'accueil (6 maximum, du plus récent au plus ancien) |
 | `seo` | conseillé | `title` et `description` affichés par Google |
-| `coverVideo` | non | Vidéo muette en boucle affichée à la place de la couverture (mp4, moins de 5 Mo). `cover` reste nécessaire |
+| `coverVideo` | non | Vidéo muette en boucle affichée à la place de la couverture (mp4, moins de 5 Mo). `cover` reste nécessaire. Elle joue aussi au survol de la vignette, sur l'accueil et la page Projets |
 | `coverAlt` | conseillé | Description de l'image de couverture |
 | `short` | conseillé | La ligne sous le nom du projet, sur l'accueil et la page Projets |
 | `team` | non | Qui a fait le reste, pour un projet d'équipe |
@@ -314,11 +314,11 @@ Tout est dans `data/site.js`, rangé par section et commenté :
 Dans `data/site.js`, bloc `showreel`.
 
 ### Un fichier vidéo (réglage actuel)
-1. Exporte ta showreel en **MP4 (H.264)**, 1920 × 1080, avec le son.
+1. Exporte ta showreel en **MP4 (H.264)**, 1920 × 1080. Mets une musique seulement si tu en as les droits.
 2. Nomme-la `showreel.mp4` et dépose-la dans `assets/video/`.
 3. `poster` est l'image affichée avant la lecture : `assets/video/showreel-poster.webp`.
 
-Elle se lance avec le son quand le visiteur clique. Rien n'est téléchargé avant.
+Elle se lance quand le visiteur clique. Si elle a une piste son, la musique du site s'efface pendant la lecture ; sinon elle continue. Rien n'est téléchargé avant.
 
 ### Une vidéo YouTube ou Vimeo (conseillé si ta vidéo est lourde)
 ```js

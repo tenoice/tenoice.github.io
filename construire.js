@@ -8,7 +8,7 @@
 const fs = require("fs"), path = require("path"), vm = require("vm"), crypto = require("crypto");
 const ROOT = __dirname, DOMAIN = "https://lorenzobrundidia.com/";
 const read = (f) => fs.readFileSync(path.join(ROOT, f), "utf8");
-const SOURCES = ["data/site.js", "data/projects.js", "js/lightbox.js", "js/app.js"];
+const SOURCES = ["data/site.js", "data/projects.js", "js/lightbox.js", "js/app.js", "js/sound.js"];
 const code = Object.fromEntries([...SOURCES, "data/legal.js"].map((f) => [f, new vm.Script(read(f), { filename: f })]));
 // numéro de version des fichiers : change tout seul quand leur contenu change
 const VERSION = crypto.createHash("sha1").update([...SOURCES, "data/legal.js", "css/style.css"].map(read).join("")).digest("hex").slice(0, 8);
@@ -69,6 +69,9 @@ function build({ page, f, p }, lang) {
   // Visiteur français sur une page anglaise : on l'envoie sur la version française, sauf s'il a choisi l'anglais
   const jump = lang === "en" && !lost && SITE.defaultLang === "auto"
     ? `var l;try{l=localStorage.getItem("lang")}catch(e){}if(l?l==="fr":/^fr/i.test(navigator.language))location.replace("${file(f, "fr")}"+location.hash);` : "";
+  // Ouverture animée de l'accueil : une fois par visite, jamais si les animations sont refusées ; levée d'office au bout de 6 s
+  // Écran d'entrée : à la première visite et au rechargement de l'accueil, pas en revenant d'une autre page du site
+  const intro = `;try{var again=(performance.getEntriesByType("navigation")[0]||{}).type==="reload";if((again||!sessionStorage.getItem("intro"))&&!location.hash&&!matchMedia("(prefers-reduced-motion: reduce)").matches){document.documentElement.classList.add("intro");history.scrollRestoration="manual";window.introGuard=setTimeout(function(){document.documentElement.classList.remove("intro")},6000)}}catch(e){}`;
   const v = (x) => `${x}?v=${VERSION}`;
   const html = `<!doctype html>
 <!-- Page écrite par construire.js : ne la modifie pas à la main, change data/ puis relance « Mettre a jour le site.bat ». -->
@@ -76,7 +79,7 @@ function build({ page, f, p }, lang) {
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-${base ? `  <base href="${base}">\n` : ""}  <script>${jump}document.documentElement.classList.add("js")</script>
+${base ? `  <base href="${base}">\n` : ""}  <script>${jump}document.documentElement.classList.add("js");try{if(localStorage.getItem("theme")==="light")document.documentElement.dataset.theme="light"}catch(e){}${page === "home" ? intro : `;try{sessionStorage.setItem("intro","vue")}catch(e){}`}</script>
   <title>${esc(r.title)}</title>
   <meta name="description" content="${esc(desc)}">
 ${links}
@@ -93,7 +96,7 @@ ${SITE.seo.googleVerification && page === "home" ? `  <meta name="google-site-ve
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="assets/favicon.svg?v=2" type="image/svg+xml">
   <link rel="stylesheet" href="${v("css/style.css")}">
-${graph.length ? `  <script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", "@graph": graph }).replace(/</g, "\\u003c")}</script>\n` : ""}${["data/site.js", "data/projects.js", ...(page === "legal" || page === "terms" ? ["data/legal.js"] : []), "js/lightbox.js", "js/app.js"].map((x) => `  <script src="${v(x)}" defer${x === "js/app.js" ? ` onerror="document.documentElement.classList.remove('js')"` : ""}></script>`).join("\n")}
+${graph.length ? `  <script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", "@graph": graph }).replace(/</g, "\\u003c")}</script>\n` : ""}${["data/site.js", "data/projects.js", ...(page === "legal" || page === "terms" ? ["data/legal.js"] : []), "js/lightbox.js", "js/app.js", "js/sound.js"].map((x) => `  <script src="${v(x)}" defer${x === "js/app.js" ? ` onerror="document.documentElement.classList.remove('js','intro')"` : ""}></script>`).join("\n")}
 </head>
 <body data-page="${page}"${p ? ` data-slug="${p.slug}"` : ""}>
   <a class="skip-link" href="${lost ? "" : here}#main">${esc(SITE.ui[lang].skip)}</a>

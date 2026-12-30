@@ -4,7 +4,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <script>var l;try{l=localStorage.getItem("lang")}catch(e){}if(l?l==="fr":/^fr/i.test(navigator.language))location.replace("fr/terms.html"+location.hash);document.documentElement.classList.add("js")</script>
+  <script>var l;try{l=localStorage.getItem("lang")}catch(e){}if(l?l==="fr":/^fr/i.test(navigator.language))location.replace("fr/terms.html"+location.hash);document.documentElement.classList.add("js");try{if(localStorage.getItem("theme")==="light")document.documentElement.dataset.theme="light"}catch(e){};try{sessionStorage.setItem("intro","vue")}catch(e){}</script>
   <title>Terms of use, Lorenzo Brun Di Dia</title>
   <meta name="description" content="Terms of use of Lorenzo Brun Di Dia's portfolio.">
   <link rel="canonical" href="https://lorenzobrundidia.com/terms.html">
@@ -24,12 +24,13 @@
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="assets/favicon.svg?v=2" type="image/svg+xml">
-  <link rel="stylesheet" href="css/style.css?v=95c5e6cc">
-  <script src="data/site.js?v=95c5e6cc" defer></script>
-  <script src="data/projects.js?v=95c5e6cc" defer></script>
-  <script src="data/legal.js?v=95c5e6cc" defer></script>
-  <script src="js/lightbox.js?v=95c5e6cc" defer></script>
-  <script src="js/app.js?v=95c5e6cc" defer onerror="document.documentElement.classList.remove('js')"></script>
+  <link rel="stylesheet" href="css/style.css?v=ff6824b5">
+  <script src="data/site.js?v=ff6824b5" defer></script>
+  <script src="data/projects.js?v=ff6824b5" defer></script>
+  <script src="data/legal.js?v=ff6824b5" defer></script>
+  <script src="js/lightbox.js?v=ff6824b5" defer></script>
+  <script src="js/app.js?v=ff6824b5" defer onerror="document.documentElement.classList.remove('js','intro')"></script>
+  <script src="js/sound.js?v=ff6824b5" defer></script>
 </head>
 <body data-page="terms">
   <a class="skip-link" href="terms.html#main">Skip to content</a>

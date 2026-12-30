@@ -5,7 +5,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <base href="../">
-  <script>document.documentElement.classList.add("js")</script>
+  <script>document.documentElement.classList.add("js");try{if(localStorage.getItem("theme")==="light")document.documentElement.dataset.theme="light"}catch(e){};try{sessionStorage.setItem("intro","vue")}catch(e){}</script>
   <title>Conditions d'utilisation, Lorenzo Brun Di Dia</title>
   <meta name="description" content="Conditions d'utilisation du portfolio de Lorenzo Brun Di Dia.">
   <link rel="canonical" href="https://lorenzobrundidia.com/fr/terms.html">
@@ -25,12 +25,13 @@
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="assets/favicon.svg?v=2" type="image/svg+xml">
-  <link rel="stylesheet" href="css/style.css?v=95c5e6cc">
-  <script src="data/site.js?v=95c5e6cc" defer></script>
-  <script src="data/projects.js?v=95c5e6cc" defer></script>
-  <script src="data/legal.js?v=95c5e6cc" defer></script>
-  <script src="js/lightbox.js?v=95c5e6cc" defer></script>
-  <script src="js/app.js?v=95c5e6cc" defer onerror="document.documentElement.classList.remove('js')"></script>
+  <link rel="stylesheet" href="css/style.css?v=ff6824b5">
+  <script src="data/site.js?v=ff6824b5" defer></script>
+  <script src="data/projects.js?v=ff6824b5" defer></script>
+  <script src="data/legal.js?v=ff6824b5" defer></script>
+  <script src="js/lightbox.js?v=ff6824b5" defer></script>
+  <script src="js/app.js?v=ff6824b5" defer onerror="document.documentElement.classList.remove('js','intro')"></script>
+  <script src="js/sound.js?v=ff6824b5" defer></script>
 </head>
 <body data-page="terms">
   <a class="skip-link" href="fr/terms.html#main">Aller au contenu</a>

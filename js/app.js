@@ -181,10 +181,11 @@
       `<li><img src="${esc(tool.icon)}" alt="${esc(tool.name)}" title="${esc(tool.name)}" width="28" height="28" loading="lazy"></li>`).join("")}</ul>` : "";
   }
 
-  function card(p, half) {
+  // flight : sur l'accueil, l'image grandit jusqu'au plein écran pendant le défilement
+  function card(p, half, flight) {
     return `
-      <li class="reveal${half ? " half" : ""}">
-        <a class="work" href="${projectUrl(p)}">
+      <li class="${flight ? "flight" : `reveal${half ? " half" : ""}`}">
+        <a class="work" href="${projectUrl(p)}"${p.coverVideo ? ` data-loop="${esc(resolve(p.coverVideo, p))}"` : ""}>
           <div class="work__media">${img(resolve(p.cover, p), { size: "1920x1080" })}</div>
           <div class="credit">
             <div>
@@ -230,7 +231,7 @@
       ${featured.length ? `
       <section class="section container" aria-labelledby="selected-title">
         <h2 class="title" id="selected-title">${esc(ui("work_title"))}</h2>
-        <ul class="works">${featured.map((p, i) => card(p, i > 1 && !(i === featured.length - 1 && featured.length % 2))).join("")}</ul>
+        <ul class="works">${featured.map((p, i) => card(p, i > 1 && !(i === featured.length - 1 && featured.length % 2), i < 2)).join("")}</ul>
       </section>` : ""}
 
       ${list(SITE.tools).length ? `
@@ -244,12 +245,258 @@
   function mountHero() {
     const v = $("hero-video"), btn = $("hero-toggle");
     if (!v || !btn) return;
+    // Fondu noir du bas : complet après 40 px de défilement
+    const hero = v.closest(".hero"), fade = () => hero.style.setProperty("--fade", Math.min(1, Math.max(0, scrollY / 40)).toFixed(3));
+    addEventListener("scroll", fade, { passive: true });
+    fade();
     const sync = () => { btn.textContent = v.paused ? ui("play") : ui("pause"); };
     btn.addEventListener("click", () => (v.paused ? v.play() : v.pause()));
     v.addEventListener("play", sync); v.addEventListener("pause", sync);
     v.muted = true;
     if (!matchMedia("(prefers-reduced-motion: reduce)").matches) v.play().catch(sync);
     sync();
+  }
+
+  // Vignettes : la boucle du projet se charge et joue au survol (souris uniquement), l'image fixe revient ensuite
+  function mountPreviews() {
+    if (!matchMedia("(hover: hover) and (prefers-reduced-motion: no-preference)").matches || navigator.connection?.saveData) return;
+    $$(".work[data-loop]").forEach((a) => {
+      let v;
+      a.addEventListener("mouseenter", () => {
+        if (!v) {
+          v = document.createElement("video");
+          Object.assign(v, { muted: true, loop: true, playsInline: true, src: a.dataset.loop, className: "cover__video", tabIndex: -1 });
+          v.setAttribute("aria-hidden", "true");
+          v.addEventListener("playing", () => { if (a.matches(":hover")) v.classList.add("is-ready"); });
+          a.querySelector(".work__media").append(v);
+        }
+        v.play().catch(() => {});
+      });
+      a.addEventListener("mouseleave", () => { v.classList.remove("is-ready"); v.pause(); });
+    });
+  }
+
+  // Accueil : les deux premiers projets sont des cartes souples en 3D (WebGL). Un coin part en premier, le reste suit
+  // avec du retard : la carte ondule, vient vers le visiteur et se pose en grand. Le défilement ne fait que déclencher
+  // l'animation : elle va toujours jusqu'au bout, jamais figée à mi-chemin. Sans WebGL : vignettes ordinaires.
+  const FLIGHT_MS = 1300;
+  let holdFlights = () => {};
+  const FLIGHT_VS = `#version 300 es
+    in vec2 a;
+    uniform vec2 uRes; uniform vec4 uFrom, uTo; uniform float uP, uSide;
+    out vec2 v;
+    const float PI = 3.14159265;
+    float ease(float t) { return t * t * t * (t * (t * 6. - 15.) + 10.); }
+    void main() {
+      v = a;
+      float x = uSide < 0. ? a.x : 1. - a.x;                      // 1 = côté qui s'élance
+      float lead = x * .62 + (1. - a.y) * .38;
+      float t = clamp(uP * 1.4 - (1. - lead) * .4, 0., 1.);
+      float k = ease(t);
+      vec2 pos = mix(uFrom.xy + a * uFrom.zw, uTo.xy + a * uTo.zw, k);
+      float mid = sin(PI * uP);
+      vec2 c = mix(uFrom.xy + uFrom.zw * .5, uTo.xy + uTo.zw * .5, ease(uP));
+      float r = uSide * -.012 * sin(PI * 2. * uP) * mid;           // léger balancement
+      pos = c + mat2(cos(r), sin(r), -sin(r), cos(r)) * (pos - c);
+      float z = .03 * pow(sin(PI * t), 2.) + .02 * mid * sin(PI * a.x) * sin(PI * a.y);   // la partie en mouvement s'approche
+      vec2 mid2 = uRes * .5;
+      pos = mid2 + (pos - mid2) / (1. - z);
+      gl_Position = vec4(pos / uRes * vec2(2., -2.) + vec2(-1., 1.), 0., 1.);
+    }`;
+  const FLIGHT_FS = `#version 300 es
+    precision highp float;
+    in vec2 v; out vec4 o;
+    uniform sampler2D uImg, uVid; uniform vec2 uSize; uniform float uP, uRadius, uImgR, uVidR, uMix, uShade;
+    vec2 cover(float r, float zoom) {
+      float c = uSize.x / uSize.y;
+      vec2 s = c > r ? vec2(1., r / c) : vec2(c / r, 1.);
+      return (v - vec2(.5, .4)) * s / zoom + vec2(.5, .4);
+    }
+    void main() {
+      vec2 q = abs(v - .5) * uSize - uSize * .5 + uRadius;
+      float d = length(max(q, 0.)) + min(max(q.x, q.y), 0.) - uRadius;
+      float alpha = 1. - smoothstep(-.7, .7, d / max(fwidth(d), .001));
+      if (alpha <= 0.) discard;
+      float zoom = 1.06 - .06 * smoothstep(0., 1., uP);
+      vec3 col = texture(uImg, clamp(cover(uImgR, zoom), .001, .999)).rgb;
+      if (uMix > 0.) col = mix(col, texture(uVid, clamp(cover(uVidR, zoom), .001, .999)).rgb, uMix);
+      col *= 1. - .78 * uShade * smoothstep(.45, 1., v.y);
+      o = vec4(col, 1.) * alpha;
+    }`;
+
+  function flightRenderer(canvas) {
+    const gl = canvas.getContext("webgl2", { alpha: true, antialias: true, premultipliedAlpha: true });
+    if (!gl) return null;
+    const prog = gl.createProgram();
+    [[gl.VERTEX_SHADER, FLIGHT_VS], [gl.FRAGMENT_SHADER, FLIGHT_FS]].forEach(([type, src]) => {
+      const s = gl.createShader(type);
+      gl.shaderSource(s, src); gl.compileShader(s); gl.attachShader(prog, s);
+    });
+    gl.linkProgram(prog);
+    if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) { console.warn("Carte 3D :", gl.getProgramInfoLog(prog)); return null; }
+    gl.useProgram(prog);
+    const N = 48, pts = [];
+    for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) {
+      const [l, r, t, b] = [x / N, (x + 1) / N, y / N, (y + 1) / N];
+      pts.push(l, t, r, t, l, b, l, b, r, t, r, b);
+    }
+    gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(pts), gl.STATIC_DRAW);
+    const a = gl.getAttribLocation(prog, "a");
+    gl.enableVertexAttribArray(a); gl.vertexAttribPointer(a, 2, gl.FLOAT, false, 0, 0);
+    const u = {};
+    ["uRes", "uFrom", "uTo", "uP", "uSide", "uImg", "uVid", "uSize", "uRadius", "uImgR", "uVidR", "uMix", "uShade"].forEach((n) => { u[n] = gl.getUniformLocation(prog, n); });
+    const texture = (unit, min) => {
+      gl.activeTexture(gl.TEXTURE0 + unit);
+      gl.bindTexture(gl.TEXTURE_2D, gl.createTexture());
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 1, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array([22, 22, 22, 255]));
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, min);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+    };
+    texture(0, gl.LINEAR_MIPMAP_LINEAR); gl.generateMipmap(gl.TEXTURE_2D);
+    texture(1, gl.LINEAR);
+    gl.uniform1i(u.uImg, 0); gl.uniform1i(u.uVid, 1);
+    gl.uniform1f(u.uImgR, 16 / 9); gl.uniform1f(u.uVidR, 16 / 9);
+    gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
+    return {
+      image(im) {
+        gl.activeTexture(gl.TEXTURE0);
+        gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, im);
+        gl.generateMipmap(gl.TEXTURE_2D);
+        gl.uniform1f(u.uImgR, im.naturalWidth / im.naturalHeight);
+      },
+      video(v) {
+        gl.activeTexture(gl.TEXTURE1);
+        gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, v);
+        gl.uniform1f(u.uVidR, v.videoWidth / v.videoHeight);
+      },
+      draw({ W, H, from, to, p, side, radius, mix, shade }) {
+        const ratio = Math.min(devicePixelRatio || 1, 2), w = Math.round(W * ratio), h = Math.round(H * ratio);
+        if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; }
+        gl.viewport(0, 0, w, h);
+        gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT);
+        const e = p * p * (3 - 2 * p);
+        gl.uniform2f(u.uRes, W, H);
+        gl.uniform4f(u.uFrom, ...from); gl.uniform4f(u.uTo, ...to);
+        gl.uniform2f(u.uSize, from[2] + (to[2] - from[2]) * e, from[3] + (to[3] - from[3]) * e);
+        gl.uniform1f(u.uP, p); gl.uniform1f(u.uSide, side); gl.uniform1f(u.uRadius, radius);
+        gl.uniform1f(u.uMix, mix); gl.uniform1f(u.uShade, shade);
+        gl.drawArrays(gl.TRIANGLES, 0, N * N * 6);
+      },
+    };
+  }
+
+  function mountFlights() {
+    if (page !== "home" || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const clamp = (n) => Math.min(1, Math.max(0, n));
+    let raf = 0, last = 0;
+    const wake = () => { if (!raf) { last = performance.now(); raf = requestAnimationFrame(frame); } };
+
+    const flights = $$(".flight").map((li, i) => {
+      const work = li.querySelector(".work"), media = li.querySelector(".work__media"), im = media.querySelector("img");
+      const canvas = document.createElement("canvas");
+      canvas.className = "flight__canvas";
+      canvas.setAttribute("aria-hidden", "true");
+      const gl = im && flightRenderer(canvas);
+      const it = { li, work, media, gl, side: i % 2 ? 1 : -1, now: null, open: false, run: 0, mix: 0 };
+      const giveUp = () => { it.gl = null; canvas.remove(); li.classList.remove("flight", "is-gl"); };   // vignette ordinaire
+      if (!gl) { giveUp(); return it; }
+      canvas.addEventListener("webglcontextlost", giveUp);
+      work.prepend(canvas);
+      const ready = () => { if (!it.gl || !im.naturalWidth) return; gl.image(im); it.ready = true; wake(); };
+      if (im.complete) ready(); else im.addEventListener("load", ready, { once: true });
+      work.addEventListener("mouseenter", wake); work.addEventListener("mouseleave", wake);
+      media.addEventListener("playing", wake, true);
+      return it;
+    });
+    const rises = $$(".works > .half").map((li) => ({ li, media: li.querySelector(".work__media"), now: null }));
+
+    // Accroche légère : à la souris, la carte ralentit en passant au centre de l'écran puis repart, sans jamais s'arrêter
+    holdFlights = () => {
+      const V = innerHeight;
+      flights.filter((it) => it.gl).map((it) => [it, it.li.getBoundingClientRect(), it.work.offsetHeight]).forEach(([it, box, h]) => {
+        const slack = box.height - h;                                // réserve prévue dans style.css (nulle au doigt)
+        const u = slack > 1 ? clamp(((V - h) / 2 - box.top + slack / 2) / (2 * slack)) : 0;
+        it.work.style.transform = u ? `translate3d(0, ${(slack * u * u * (3 - 2 * u)).toFixed(2)}px, 0)` : "";
+      });
+    };
+
+    function frame(time) {
+      const dt = Math.min(64, Math.max(1, time - last));
+      last = time;
+      const follow = 1 - Math.exp(-dt / 75);
+      const W = root.clientWidth;
+      let moving = false;
+      holdFlights();
+      const live = flights.filter((it) => it.gl);
+      const boxes = live.map((it) => [it.li.getBoundingClientRect(), it.work.clientHeight]);   // lectures d'abord, écritures ensuite
+      const tops = rises.map((it) => it.li.getBoundingClientRect().top / innerHeight);
+      const step = (it, goal) => {
+        if (it.now === null || Math.abs(goal - it.now) < .0004) it.now = goal;
+        else { it.now += (goal - it.now) * follow; moving = true; }
+      };
+      live.forEach((it, i) => {
+        const [box, H] = boxes[i];
+        const top = (box.top + it.media.offsetTop) / innerHeight;   // bord haut de l'image
+        if (top < .97) it.open = true; else if (top > 1.05) it.open = false;
+        const end = it.open ? 1 : 0;
+        if (it.now === null || !it.ready) it.run = end;             // arrivée directe au milieu de la page
+        else if (it.run !== end) { it.run = clamp(it.run + (it.open ? dt : -dt) / FLIGHT_MS); moving = true; }
+        step(it, 1 - (1 - it.run) ** 1.7);                          // départ franc, arrivée douce
+        if (!it.ready || box.bottom < -.2 * H || box.top > 1.2 * H) return;
+        const v = it.media.querySelector("video");
+        const playing = v && v.readyState > 1 && !v.paused && it.work.matches(":hover");
+        if (playing) { it.gl.video(v); moving = true; }
+        const goal = playing ? 1 : 0;
+        if (Math.abs(goal - it.mix) > .01) { it.mix += (goal - it.mix) * (1 - Math.exp(-dt / 160)); moving = true; } else it.mix = goal;
+        // Départ : une carte un peu plus petite ; arrivée : presque tout l'écran (sur téléphone, la largeur, sans couper les visages)
+        const tall = W < H, x = it.media.offsetLeft, y = it.media.offsetTop;    // marges fixées dans style.css
+        const to = [x, y, W - 2 * x, H - 2 * y];
+        if (tall) to[3] = Math.min(to[3], to[2] * 1.25);
+        const size = .9;                        // discret : la carte part presque à sa taille finale
+        const from = [x + to[2] * (1 - size) / 2, y + to[3] * (1 - size) / 2 + H * .03, to[2] * size, to[3] * size];
+        const pad = H * .2;                     // la toile dépasse en haut et en bas : l'image qui s'approche n'est pas coupée
+        from[1] += pad; to[1] += pad;
+        it.gl.draw({ W, H: H + 2 * pad, from, to, p: it.now, side: it.side, radius: W > 760 ? 22 : 16, mix: it.mix, shade: tall ? 0 : 1 });
+        it.li.classList.add("is-gl");
+      });
+      rises.forEach((it, i) => {
+        step(it, clamp((1.05 - tops[i]) / .7));
+        const rest = (1 - it.now) ** 2;
+        it.media.style.transform = rest ? `translate3d(0, ${(rest * 90).toFixed(2)}px, 0) scale(${(1 - rest * .14).toFixed(4)})` : "";
+      });
+      raf = moving ? requestAnimationFrame(frame) : 0;
+    }
+    addEventListener("scroll", wake, { passive: true });
+    addEventListener("resize", wake);
+    wake();
+  }
+
+  // Accueil : la molette d'une souris avance par à-coups, on les fond en un seul mouvement.
+  // Pavé tactile, doigt, clavier et barre de défilement gardent leur comportement normal.
+  function mountSmoothWheel() {
+    if (page !== "home" || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    let raf = 0, pos = 0, goal = 0, last = 0;
+    const stop = () => { cancelAnimationFrame(raf); raf = 0; };
+    const tick = (time) => {
+      if (Math.abs(scrollY - pos) > 3) return stop();              // un autre défilement a pris la main
+      pos += (goal - pos) * (1 - Math.exp(-Math.min(64, Math.max(1, time - last)) / 130));
+      last = time;
+      if (Math.abs(goal - pos) < .4) pos = goal;
+      scrollTo({ top: pos, behavior: "instant" });
+      holdFlights();
+      raf = pos === goal ? 0 : requestAnimationFrame(tick);
+    };
+    addEventListener("wheel", (e) => {
+      const notch = e.deltaMode === 1 || (e.wheelDeltaY && e.wheelDeltaY % 120 === 0);   // un cran de molette, pas un pavé tactile
+      if (e.defaultPrevented || e.ctrlKey || e.shiftKey || e.deltaX || !notch || document.body.classList.contains("menu-open") || document.querySelector("dialog[open]")) return stop();
+      e.preventDefault();
+      if (!raf) { pos = goal = scrollY; last = performance.now(); raf = requestAnimationFrame(tick); }
+      const max = root.scrollHeight - innerHeight;
+      goal = Math.min(max, Math.max(0, goal + e.deltaY * (e.deltaMode === 1 ? 33 : 1)));
+    }, { passive: false });
+    ["pointerdown", "touchstart", "keydown"].forEach((type) => addEventListener(type, stop, { passive: true }));
   }
 
   // Couverture animée d'un projet : posée sur l'image, qui reste visible tant que la vidéo n'est pas prête.
@@ -307,7 +554,7 @@
     }, fail);
   }
 
-  // Demoreel : image fixe, puis lecture avec le son au clic (rien n'est téléchargé avant)
+  // Demoreel : image fixe, puis lecture au clic (rien n'est téléchargé avant)
   function mountShowreel() {
     const frame = $("reel-frame");
     if (!frame) return;
@@ -572,6 +819,149 @@
   }
 
   /* ------------------------------------------------------------------
+     Textes : chaque mot monte de derrière une ligne invisible, l'un après l'autre
+     ------------------------------------------------------------------ */
+  const WORDS = ".hero__name, .hero__foot p, .title, .lead, .prose p, .flight .credit__name, .flight .credit__role";
+  let wordObserver;
+  function mountWords() {
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) return;
+    wordObserver = wordObserver || new IntersectionObserver((entries) => entries.forEach((e) => {
+      if (!e.isIntersecting && e.boundingClientRect.bottom >= 0) return;
+      e.target.classList.add("is-in");
+      wordObserver.unobserve(e.target);
+    }), { threshold: .15 });
+    $$(WORDS).forEach((el) => {
+      if (el.classList.contains("words") || el.closest(".reveal")) return;
+      const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), texts = [], words = [];
+      while (walker.nextNode()) if (walker.currentNode.data.trim() && !walker.currentNode.parentElement.closest("a, button")) texts.push(walker.currentNode);
+      texts.forEach((node) => {
+        const parts = document.createDocumentFragment();
+        node.data.split(/([ \t\n]+)/).forEach((part) => {
+          if (!part.trim()) return parts.append(part);
+          const line = document.createElement("span"), word = document.createElement("span");
+          line.className = "word"; word.textContent = part;
+          line.append(word); parts.append(line); words.push(word);
+        });
+        node.replaceWith(parts);
+      });
+      const step = Math.min(70, 800 / words.length);
+      words.forEach((word, i) => { word.style.transitionDelay = `${Math.round(i * step)}ms`; });
+      el.classList.add("words");
+      wordObserver.observe(el);
+    });
+  }
+
+  /* ------------------------------------------------------------------
+     Écran d'entrée : le film se voit à travers les lettres du nom. Au clic, on traverse une lettre pour arriver sur la page.
+     Le film ne bouge pas : seul le carton percé grandit. Ce clic autorise aussi le son (js/sound.js écoute « enter »).
+     Une fois par visite, et quand on recharge l'accueil ; la classe « intro » est posée dans le <head> (construire.js).
+     ------------------------------------------------------------------ */
+  function mountIntro(done) {
+    const film = $("hero-video");
+    if (!root.classList.contains("intro") || !film) { root.classList.remove("intro"); return done(); }
+    clearTimeout(window.introGuard);
+    const box = document.createElement("div");
+    box.className = "entry";
+    box.setAttribute("role", "dialog"); box.setAttribute("aria-modal", "true"); box.setAttribute("aria-label", SITE.name);
+    box.innerHTML = `<canvas aria-hidden="true"></canvas><div class="entry__text"><p>${esc(ui("enter_text"))}</p><button class="btn" type="button">${esc(ui("enter"))}</button></div>`;
+    document.body.prepend(box);
+    const behind = ["site-header", "main", "site-footer"].map($).filter(Boolean);
+    behind.forEach((el) => { el.inert = true; });
+    const canvas = box.firstElementChild, text = box.lastElementChild, ctx = canvas.getContext("2d");
+    const clamp = (n) => Math.min(1, Math.max(0, n));
+    const APPEAR = 1100, CROSS = 2100, MARGIN = 1.15;
+    let W, H, dpr, size, rows, gate, shown = 0, cross = 0, born = 0, left = 0, named = false, over = false, through = false;
+
+    // Place les lignes du nom et choisit la lettre à traverser : la barre d'un I (à défaut, le milieu de la dernière ligne)
+    function layout() {
+      W = canvas.clientWidth; H = canvas.clientHeight; dpr = Math.min(2, devicePixelRatio || 1);
+      canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
+      const words = SITE.name.toUpperCase().split(/\s+/), tall = W / H < .8;
+      const lines = tall && words.length > 2 ? [words[0], words[1], words.slice(2).join(" ")] : [words[0], words.slice(1).join(" ")].filter(Boolean);
+      ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.font = '400 100px "Anton", Impact, sans-serif'; ctx.textAlign = "left"; ctx.textBaseline = "alphabetic";
+      const wide = Math.max(...lines.map((l) => ctx.measureText(l).width)), cap = ctx.measureText("I").actualBoundingBoxAscent;
+      size = 100 * Math.min(W * (tall ? .86 : .8) / wide, H * (tall ? .56 : .6) / (cap * lines.length * 1.12));
+      const c = cap * size / 100, step = c * 1.12, block = c + step * (lines.length - 1), room = text.offsetHeight + Math.max(24, H * .045);
+      const top = Math.max(H * .06, (H - block - room) / 2);
+      ctx.font = `400 ${size}px "Anton", Impact, sans-serif`;
+      rows = lines.map((l, i) => ({ l, x: (W - ctx.measureText(l).width) / 2, y: top + c + step * i }));
+      const bar = ctx.measureText("I"), stem = bar.actualBoundingBoxLeft + bar.actualBoundingBoxRight;
+      const bars = rows.flatMap((r) => [...r.l].map((ch, i) => (ch === "I" ? { x: r.x + ctx.measureText(r.l.slice(0, i)).width + (bar.actualBoundingBoxRight - bar.actualBoundingBoxLeft) / 2, y: r.y - c / 2 } : null)).filter(Boolean));
+      gate = bars.sort((p, q) => Math.abs(p.x - W / 2) - Math.abs(q.x - W / 2))[0] || { x: W / 2, y: rows.at(-1).y - c / 2 };
+      gate.zoom = MARGIN * Math.max(W / stem, H / c); gate.w = stem; gate.h = c;
+      text.style.top = `${top + block + room - text.offsetHeight}px`;
+    }
+
+    function draw() {
+      const e = cross < .5 ? 4 * cross ** 3 : 1 - (-2 * cross + 2) ** 3 / 2;
+      const s = Math.exp(Math.log(gate.zoom) * e), q = 1 - (1 - e) ** 2;
+      const x = gate.x + (W / 2 - gate.x) * q, y = gate.y + (H / 2 - gate.y) * q;
+      // la lettre couvre tout l'écran : le carton ne se voit plus, on peut l'enlever
+      through = gate.w * s / 2 >= W / 2 + Math.abs(x - W / 2) && gate.h * s / 2 >= H / 2 + Math.abs(y - H / 2);
+      ctx.setTransform(1, 0, 0, 1, 0, 0);
+      ctx.globalCompositeOperation = "source-over"; ctx.globalAlpha = 1;
+      const light = root.dataset.theme === "light";
+      ctx.fillStyle = light ? "#fff" : "#000";
+      ctx.clearRect(0, 0, canvas.width, canvas.height); ctx.fillRect(0, 0, canvas.width, canvas.height);
+      const rise = (1 - shown) ** 3;
+      ctx.setTransform(s * dpr, 0, 0, s * dpr, (x - gate.x * s) * dpr, (y - gate.y * s) * dpr);
+      ctx.font = `400 ${size}px "Anton", Impact, sans-serif`;
+      ctx.globalCompositeOperation = "destination-out"; ctx.globalAlpha = 1 - rise;
+      rows.forEach((r, i) => ctx.fillText(r.l, r.x, r.y + rise * size * (.12 + i * .08)));
+      // léger voile clair, sans contour : le nom reste lisible sur fond noir quand le film est sombre
+      if (!light && cross < .4) {
+        ctx.globalCompositeOperation = "destination-over"; ctx.globalAlpha = .1 * (1 - rise) * (1 - cross / .4); ctx.fillStyle = "#fff";
+        ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.fillRect(0, 0, canvas.width, canvas.height);
+      }
+    }
+
+    const reveal = () => {
+      if (named) return;
+      named = true;
+      root.classList.remove("intro");
+      behind.forEach((el) => { el.inert = false; });
+      done();
+    };
+    const finish = () => { if (over) return; over = true; removeEventListener("resize", resize); removeEventListener("keydown", key); lock(false); watch.disconnect(); box.remove(); reveal(); };
+    const resize = () => { layout(); draw(); };
+    const tick = (time) => {
+      if (over) return;
+      born = born || time;
+      shown = clamp((time - born) / APPEAR);
+      if (left) cross = clamp((time - left) / CROSS);
+      draw();
+      if (left && through || cross === 1) return finish();
+      if (shown < 1 || left) requestAnimationFrame(tick);
+    };
+    const enter = () => {
+      if (left || !rows) return;
+      try { sessionStorage.setItem("intro", "vue"); } catch (e) { /* stockage refusé */ }
+      const still = shown === 1;
+      left = performance.now();
+      box.classList.add("is-leaving");
+      document.dispatchEvent(new Event("enter"));
+      if (still) requestAnimationFrame(tick);
+      setTimeout(finish, CROSS + 1500);        // onglet mis en veille : ne jamais rester bloqué
+    };
+    const key = (e) => { if (["ArrowDown", "ArrowUp", "PageDown", "PageUp", "Home", "End"].includes(e.key)) return e.preventDefault(); if ((e.key === "Enter" || e.key === " " || e.key === "Escape") && !e.target.closest?.(".dock, .entry button")) { e.preventDefault(); enter(); } };
+    const watch = new MutationObserver(() => { if (rows) draw(); });
+    watch.observe(root, { attributes: true, attributeFilter: ["data-theme"] });
+    box.addEventListener("click", enter);
+    // aucun défilement tant que le carton est là : ni molette, ni doigt, ni clavier
+    const still = (e) => { if (e.cancelable) e.preventDefault(); e.stopImmediatePropagation(); };
+    const top = () => { if (scrollY) scrollTo({ top: 0, behavior: "instant" }); };
+    const lock = (on) => {
+      const act = on ? "addEventListener" : "removeEventListener";
+      ["wheel", "touchmove"].forEach((type) => window[act](type, still, { passive: false, capture: true }));
+      window[act]("scroll", top);
+    };
+    lock(true); top();
+    addEventListener("keydown", key);
+    const ready = Promise.race([Promise.all([document.fonts?.load('100px "Anton"'), new Promise((ok) => { if (film.readyState > 1) ok(); else film.addEventListener("loadeddata", ok, { once: true }); })]), new Promise((ok) => setTimeout(ok, 2000))]);
+    ready.catch(() => {}).then(() => { layout(); draw(); addEventListener("resize", resize); box.classList.add("is-ready"); requestAnimationFrame(tick); });
+  }
+
+  /* ------------------------------------------------------------------
      Rendu global
      ------------------------------------------------------------------ */
   const renderers = { home: renderHome, work: renderWork, project: renderProject, about: renderAbout, contact: renderContact, legal: renderLegal, terms: renderLegal };
@@ -589,6 +979,9 @@
     $$("#page img").forEach((im) => { if (im.dataset.size && im.complete && im.currentSrc && !im.naturalWidth) imgFail(im); });
     if (page === "home") { mountHero(); mountShowreel(); }
     if (page === "project") mountCover();
+    mountPreviews();
+    mountFlights();
+    mountSmoothWheel();
     const modelFrame = $("model-frame");
     if (modelFrame) {
       const p = currentProject();
@@ -596,6 +989,7 @@
     }
     $("site-footer").classList.toggle("is-flush", !!document.querySelector(".next"));
     observeReveal();
+    mountIntro(mountWords);
   }
 
   /* ------------------------------------------------------------------
@@ -665,6 +1059,27 @@
     const link = e.target.closest("[data-lang]");
     if (link) try { localStorage.setItem("lang", link.dataset.lang); } catch (err) { /* ignore */ }
   }));
+
+  // Version claire / sombre : le choix est retenu et appliqué dès le <head> (construire.js), sans éclair au chargement
+  if (document.createElement) {                                    // absent quand construire.js écrit les pages
+    const dock = document.createElement("div"), themeBtn = document.createElement("button");
+    dock.className = "dock"; themeBtn.className = "theme"; themeBtn.type = "button";
+    themeBtn.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg>';
+    const showTheme = () => {
+      const light = root.dataset.theme === "light", text = ui(light ? "theme_dark" : "theme_light");
+      themeBtn.setAttribute("aria-label", text); themeBtn.title = text;
+      document.querySelector('meta[name="theme-color"]')?.setAttribute("content", light ? "#ffffff" : "#000000");
+    };
+    themeBtn.addEventListener("click", () => {
+      const next = root.dataset.theme === "light" ? "dark" : "light";
+      const apply = () => { root.dataset.theme = next; showTheme(); };
+      try { localStorage.setItem("theme", next); } catch (e) { /* stockage refusé */ }
+      if (document.startViewTransition && !matchMedia("(prefers-reduced-motion: reduce)").matches) document.startViewTransition(apply); else apply();
+    });
+    dock.append(themeBtn);
+    document.body.append(dock);
+    showTheme();
+  }
 
   // Slider avant / après
   document.addEventListener("input", (e) => {
