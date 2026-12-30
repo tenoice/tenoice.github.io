@@ -1,23 +1,28 @@
 /* Ambiance sonore : tout est joué par le navigateur (Web Audio), aucun fichier son à charger.
    - une nappe très légère, qui change d'accord lentement ;
-   - une petite note au survol des liens, une autre au clic ;
+   - une petite note au survol des liens (à la souris), une autre au clic des boutons, aucune au changement de page ;
    - un clic très réverbéré quand on franchit l'écran d'entrée.
    Les navigateurs interdisent le son avant le premier geste : il commence donc au premier clic ou à la première touche.
    D'une page à l'autre, la musique s'efface un instant puis reprend là où elle en était.
-   Le bouton en bas à droite coupe tout ; le choix est retenu. */
+   Le bouton en bas à droite coupe tout ; sur téléphone, le site démarre en silence et c'est ce bouton qui lance le son. */
 (() => {
   "use strict";
-  const START_ON = true;        // false : silence tant que le visiteur n'a pas activé le son
+  const START_ON = true;        // sur ordinateur ; false : silence tant que le visiteur n'a pas activé le son
+  const PHONE_ON = false;       // sur téléphone et tablette : silence à chaque visite, jusqu'à l'appui sur le bouton du son
   const MUSIC = 0.5;            // volume de la nappe
   const EFFECTS = 0.5;          // volume des petits sons
   const CLICK = 0.1;            // volume du clic d'entrée (crête)
+  const PHONE = 0.4;            // sur téléphone et tablette, tout est ramené à 40 % : le haut-parleur est près de l'oreille
+  const TOUCH = matchMedia("(hover: none) and (pointer: coarse)").matches;
   const Audio = window.AudioContext || window.webkitAudioContext;
   if (!Audio) return;
 
   const words = (key) => window.SITE?.ui?.[document.documentElement.lang]?.[key] || window.SITE?.ui?.en?.[key] || key;
-  let saved; try { saved = localStorage.getItem("sound"); } catch (e) { /* stockage indisponible */ }
-  let on = saved ? saved === "on" : START_ON;
-  let ctx, master, music, effects, origin = 0, turn = 0, timer = 0;
+  // Au doigt, le choix ne vaut que pour la visite en cours ; à la souris, il est retenu
+  const recall = () => { try { return (TOUCH ? sessionStorage : localStorage).getItem("sound"); } catch (e) { return null; } };
+  const saved = recall();
+  let on = saved ? saved === "on" : TOUCH ? PHONE_ON : START_ON;
+  let ctx, master, music, effects, origin = 0, turn = 0, timer = 0, away = false;   // away : on quitte la page
   // position dans la musique, en secondes : transmise à la page suivante
   let heard = 0; try { heard = parseFloat(sessionStorage.getItem("music")) || 0; } catch (e) { /* stockage indisponible */ }
   const position = () => ctx.currentTime - origin;
@@ -75,13 +80,14 @@
       drop(0, .6, .035, 3600, 2300);
       hiss(.06, .4, .007, "bandpass", [7800], 1.4);
     });
-    document.addEventListener("enter", () => { waiting = "click"; echo(); });
+    document.addEventListener("enter", () => { if (!on) return; waiting = "click"; echo(); });
   }
   function build() {
     ctx = new Audio();
     master = ctx.createGain(); master.gain.value = 0;
     const limit = ctx.createDynamicsCompressor();
-    master.connect(limit).connect(ctx.destination);
+    const out = ctx.createGain(); out.gain.value = TOUCH ? PHONE : 1;
+    master.connect(limit).connect(out).connect(ctx.destination);
     echoes = ctx.createGain(); echoes.connect(limit);
     // réverbération : un souffle qui s'éteint
     const length = Math.round(ctx.sampleRate * 3.2), hall = ctx.createBuffer(2, length, ctx.sampleRate);
@@ -140,7 +146,7 @@
   function level(time = .6) {
     if (!ctx) return;
     master.gain.cancelScheduledValues(ctx.currentTime);
-    master.gain.setTargetAtTime(on && !busy() ? 1 : 0, ctx.currentTime, time / 3);
+    master.gain.setTargetAtTime(on && !away && !busy() ? 1 : 0, ctx.currentTime, time / 3);
   }
 
   function wake() {
@@ -161,7 +167,7 @@
   }
   button.addEventListener("click", () => {
     on = !on;
-    try { localStorage.setItem("sound", on ? "on" : "off"); } catch (e) { /* stockage refusé */ }
+    try { (TOUCH ? sessionStorage : localStorage).setItem("sound", on ? "on" : "off"); } catch (e) { /* stockage refusé */ }
     if (on) wake(); else { level(.3); if (ctx) echoes.gain.setTargetAtTime(0, ctx.currentTime, .05); }
     show();
   });
@@ -169,7 +175,8 @@
   show();
 
   ["pointerup", "keydown"].forEach((type) => addEventListener(type, (e) => {
-    if (!button.contains(e.target) && ctx?.state !== "running") wake();
+    // pas sur un lien : la musique démarrerait pour s'arrêter aussitôt (iPhone attend un geste à chaque page)
+    if (!button.contains(e.target) && ctx?.state !== "running" && !leaving(e)) wake();
   }, { passive: true }));
 
   const TARGETS = "a, button, input[type=range], summary";
@@ -186,7 +193,7 @@
   });
   // Lien vers une autre page du site, ouvert normalement
   function leaving(e) {
-    const link = e.target.closest("a[href]");
+    const link = e.target.closest?.("a[href]");
     if (!link || e.defaultPrevented || e.button || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey || link.target || link.hasAttribute("download")) return null;
     return link.origin !== location.origin || (link.hash && link.pathname === location.pathname) ? null : link;
   }
@@ -200,8 +207,8 @@
       return;
     }
     // La musique s'efface sans retarder la page ; elle revient si, finalement, on n'est pas parti
-    level(.09);
-    setTimeout(level, 4000);
+    away = true; level(.09);
+    setTimeout(() => { away = false; level(); }, 4000);
   });
   addEventListener("pagehide", () => {
     if (ctx) try { sessionStorage.setItem("music", position().toFixed(2)); } catch (e) { /* stockage refusé */ }
@@ -209,8 +216,9 @@
   // Page rendue telle quelle par le bouton Précédent : on repart de la position la plus récente
   addEventListener("pageshow", (e) => {
     if (!e.persisted) return;
-    try { heard = parseFloat(sessionStorage.getItem("music")) || heard; on = (localStorage.getItem("sound") || (on ? "on" : "off")) === "on"; } catch (err) { /* stockage indisponible */ }
-    waiting = "";
+    try { heard = parseFloat(sessionStorage.getItem("music")) || heard; } catch (err) { /* stockage indisponible */ }
+    on = (recall() || (on ? "on" : "off")) === "on";
+    waiting = ""; away = false;
     if (ctx) { clearInterval(timer); ctx.close(); ctx = null; }
     show(); wake();
   });
