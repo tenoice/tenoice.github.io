@@ -91,7 +91,7 @@ ${SITE.seo.googleVerification && page === "home" ? `  <meta name="google-site-ve
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/favicon.svg?v=2" type="image/svg+xml">
   <link rel="stylesheet" href="${v("css/style.css")}">
 ${graph.length ? `  <script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", "@graph": graph }).replace(/</g, "\\u003c")}</script>\n` : ""}${["data/site.js", "data/projects.js", ...(page === "legal" || page === "terms" ? ["data/legal.js"] : []), "js/lightbox.js", "js/app.js"].map((x) => `  <script src="${v(x)}" defer${x === "js/app.js" ? ` onerror="document.documentElement.classList.remove('js')"` : ""}></script>`).join("\n")}
 </head>
