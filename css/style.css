@@ -173,10 +173,14 @@ main:focus { outline: none; box-shadow: none; }
   .js .flight.is-gl .work__media { opacity: 0; }
   .js .flight .credit { position: absolute; z-index: 1; left: calc(var(--x) + 1.75rem); right: calc(var(--x) + 1.75rem); bottom: calc(var(--y) + 1.5rem); padding: 0; }
   @media (orientation: portrait) {
-    .js .flight { --x: max(var(--gutter), 5vw); --y: 8vh; }
-    .js .flight .credit { left: var(--x); right: var(--x); bottom: 5vh; }
+    /* téléphone : la zone épouse l'image (4:5 au plus), le texte reste donc toujours dedans */
+    .js .flight { --vh: 1vh; --x: max(var(--gutter), 5vw); --y: calc(5 * var(--vh)); --card: min(74 * var(--vh), (100vw - 2 * var(--x)) * 1.25); }
+    @supports (height: 1svh) { .js .flight { --vh: 1svh; } }
+    .js .flight .work { height: calc(var(--card) + 2 * var(--y)); }
+    .js .flight .credit { left: calc(var(--x) + 1.25rem); right: calc(var(--x) + 1.25rem); bottom: calc(var(--y) + 1.25rem); gap: .6rem; }
   }
   .js .flight .credit__name { font-size: clamp(3.5rem, 11vw, 12rem); line-height: 1; text-decoration: none; }
+  @media (max-width: 760px) and (orientation: portrait) { .js .flight .credit__name { font-size: 3rem; } .js .flight .credit__role { font-size: .9375rem; } }
 }
 
 /* ---------- Page projet ---------- */
@@ -341,7 +345,7 @@ figcaption { margin-top: .6rem; color: var(--muted); font-size: 1rem; }
 [data-theme="light"] .theme svg { transform: rotate(180deg); }
 /* Version claire : logos beiges passés en sombre, sauf posés sur une image */
 [data-theme="light"] :is(.logos, .tools) img { filter: grayscale(1) invert(1); }
-@media screen and (prefers-reduced-motion: no-preference) and (orientation: landscape) {
+@media screen and (prefers-reduced-motion: no-preference) {
   [data-theme="light"] .is-gl .credit { color: #fff; }
   [data-theme="light"] .is-gl .logos img { filter: none; }
 }

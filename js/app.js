@@ -458,7 +458,7 @@
         const from = [x + to[2] * (1 - size) / 2, y + to[3] * (1 - size) / 2 + H * .03, to[2] * size, to[3] * size];
         const pad = H * .2;                     // la toile dépasse en haut et en bas : l'image qui s'approche n'est pas coupée
         from[1] += pad; to[1] += pad;
-        it.gl.draw({ W, H: H + 2 * pad, from, to, p: it.now, side: it.side, radius: W > 760 ? 22 : 16, mix: it.mix, shade: tall ? 0 : 1 });
+        it.gl.draw({ W, H: H + 2 * pad, from, to, p: it.now, side: it.side, radius: W > 760 ? 22 : 16, mix: it.mix, shade: 1 });
         it.li.classList.add("is-gl");
       });
       rises.forEach((it, i) => {
