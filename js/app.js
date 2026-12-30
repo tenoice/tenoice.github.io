@@ -602,7 +602,7 @@
     const inner = src
       ? `<button type="button" class="zoom" aria-label="${esc(ui("open_image"))} : ${esc(alt)}">${img(src, { size, alt })}</button>`
       : placeholder(size);
-    return `<figure class="reveal${g.half ? " half" : g.third ? " third" : ""}">${inner}${g.caption ? `<figcaption>${esc(t(g.caption))}</figcaption>` : ""}</figure>`;
+    return `<figure class="reveal${g.half ? " half" : g.third ? " third" : ""}${g.pair ? " pair" : ""}">${inner}${g.caption ? `<figcaption>${esc(t(g.caption))}</figcaption>` : ""}</figure>`;
   }
 
   function videoFigure(v, p) {
@@ -674,6 +674,8 @@
 
     const galleryHtml = section(ui("gallery"), gallery.length ? `<div class="gallery">${gallery.map((g, n) => figure(g, p, `${title}, ${n + 1}`)).join("")}</div>` : "");
     const videoHtml = section(ui("videos"), videos.length ? `<div class="videos">${videos.map((v) => videoFigure(v, p)).join("")}</div>` : "");
+    // La fabrication vient juste après la vidéo, puis la galerie ; sans vidéo, ou avec galleryFirst, la galerie passe avant
+    const stepsLast = p.galleryFirst || !(p.videosFirst && videos.length);
     const challenges = notes(p.challenges), references = t(p.references);
 
     return `
@@ -690,7 +692,7 @@
         </header>
         ${p.passes ? section(t(p.passes.title), passesSlider(p.passes, p)) : ""}
         ${p.model ? section(ui("model"), `<div class="reel__frame" id="model-frame"></div>`) : ""}
-        ${p.videosFirst ? videoHtml + galleryHtml : galleryHtml + videoHtml}
+        ${stepsLast ? (p.videosFirst ? videoHtml + galleryHtml : galleryHtml + videoHtml) : videoHtml}
         ${section(ui("breakdown"), breakdown.map((s) => `
           <div class="step reveal">
             <div><h3>${esc(t(s.title))}</h3>${s.text ? `<p>${esc(t(s.text))}</p>` : ""}</div>
@@ -699,6 +701,7 @@
               ${list(s.images).length ? `<div class="gallery">${list(s.images).map(normImg).map((g, m) => figure(g, p, `${title}, ${t(s.title)} ${m + 1}`)).join("")}</div>` : ""}
             </div>
           </div>`).join(""))}
+        ${stepsLast ? "" : galleryHtml}
         ${challenges || references ? `
         <section class="section container two">
           ${challenges ? `<div><h2 class="title" style="margin-bottom:1.5rem">${esc(ui("challenges"))}</h2><div class="notes">${challenges}</div></div>` : ""}

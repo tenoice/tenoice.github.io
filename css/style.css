@@ -144,7 +144,7 @@ main:focus { outline: none; box-shadow: none; }
 .credit { display: flex; justify-content: space-between; align-items: end; gap: .75rem 2rem; padding-top: 1rem; }
 .credit__name { font: 400 clamp(2.25rem, 5vw, 5rem)/1.05 var(--display); text-transform: uppercase; }
 .half .credit__name { font-size: clamp(2.25rem, 3.4vw, 3.5rem); }
-.credit__role { margin-top: .2rem; }
+.credit__role { margin-top: .2rem; text-wrap: balance; }
 .logos { display: flex; flex-wrap: wrap; gap: .9rem; justify-content: flex-end; flex: none; max-width: 50%; }
 .logos img { width: 1.75rem; height: 1.75rem; object-fit: contain; }
 .work:hover .credit__name { text-decoration: underline; text-decoration-thickness: .05em; text-underline-offset: .12em; }
@@ -204,7 +204,7 @@ main:focus { outline: none; box-shadow: none; }
 .gallery > figure { grid-column: 1 / -1; }
 .gallery > figure.half { grid-column: span 3; }
 .gallery > figure.third { grid-column: span 2; }
-@media (max-width: 600px) { .gallery > figure.half, .gallery > figure.third { grid-column: 1 / -1; } }
+@media (max-width: 600px) { .gallery > figure:is(.half, .third):not(.pair) { grid-column: 1 / -1; } }
 figcaption { margin-top: .6rem; color: var(--muted); font-size: 1rem; }
 .zoom { display: block; width: 100%; cursor: zoom-in; background: var(--surface); overflow: hidden; }
 .zoom img { width: 100%; transition: opacity .25s; }

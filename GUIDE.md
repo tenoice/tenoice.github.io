@@ -190,7 +190,8 @@ Enregistre, appuie sur F5 : le projet apparaît sur la page Work (et sur l'accue
 | `references` | non | Tes références, en texte |
 | `model` | non | Un modèle 3D `.glb` léger, que le visiteur peut tourner |
 | `listed` | non | `false` = la page existe mais n'apparaît ni sur l'accueil ni dans Work (c'est le cas de la page de ta démo, ouverte par le bouton sous la vidéo) |
-| `videosFirst` | non | `true` = la section vidéo s'affiche avant la galerie |
+| `videosFirst` | non | `true` = ordre vidéo, fabrication, galerie. Sans vidéo, la galerie passe avant la fabrication |
+| `galleryFirst` | non | `true` = la galerie passe avant la fabrication, même avec une vidéo |
 | `context` | non | École, perso, client… |
 | `role` | non | Ton rôle sur le projet |
 | `software` | non | Liste des logiciels |
@@ -207,7 +208,7 @@ Enregistre, appuie sur F5 : le projet apparaît sur la page Work (et sur l'accue
 - `size` : les dimensions, par exemple `"1920x1080"`. Elles servent seulement à dessiner le bon placeholder tant que l'image manque, et à réserver la place pendant le chargement
 - `caption` : une légende (optionnelle)
 - `alt` : une description pour les personnes malvoyantes (optionnelle ; sinon la légende ou le titre est utilisé)
-- `half: true` : l'image prend une demi-largeur. Mets-en deux à la suite pour les avoir côte à côte (sur mobile elles s'empilent)
+- `half: true` : l'image prend une demi-largeur. Mets-en deux à la suite pour les avoir côte à côte (sur mobile elles s'empilent ; ajoute `pair: true` pour qu'elles restent côte à côte)
 
 **Une vidéo** : `{ url: "...", caption: "..." }`. L'`url` peut être :
 
