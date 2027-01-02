@@ -34,7 +34,7 @@ window.PROJECTS = [
     context: { en: "Team project", fr: "Projet d'équipe" },
     role: { en: "Character, groom, fur simulation", fr: "Personnage, groom, simulation du pelage" },
     team: { en: "Environment, FX and animation by the rest of the team", fr: "Environnement, FX et animation par le reste de l'équipe" },   // à compléter avec les noms
-    software: ["Blender", "Substance 3D Painter", "Houdini", "Karma", "Nuke"],
+    software: ["ZBrush", "Blender", "Substance 3D Painter", "Houdini", "Karma", "Nuke"],
     description: {
       en: "A lioness built for close-ups. I'm in charge of the character, the groom and the fur simulation.\n\nThe coat is made in Houdini, area by area: body, neck and belly, face, ears, whiskers. Each area has its own guides, so the direction, length and density of the hair can be adjusted without touching the rest. The simulation then moves those guides, and the hair follows.\n\nThe images on this page are presentation renders, made to judge the coat in plain light.",
       fr: "Une lionne pensée pour les gros plans. Je m'occupe du personnage, du groom et de la simulation du pelage.\n\nLe pelage est fait dans Houdini, zone par zone : corps, cou et ventre, visage, oreilles, moustaches. Chaque zone a ses propres guides, ce qui permet de régler la direction, la longueur et la densité des poils sans toucher au reste. La simulation anime ensuite ces guides, et le poil suit.\n\nLes images de cette page sont des rendus de présentation, faits pour juger le pelage en pleine lumière.",
